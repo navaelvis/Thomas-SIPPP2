@@ -1,0 +1,141 @@
+﻿@model Modelo.Compras.OrdenDeCompra.comAprobarViewModel;
+@{
+    Layout = "_IntranetResponsive";
+    ViewData["Modulo"] = "Compras | Ordenes de Compra |";
+    ViewData["Opcion"] = "Consultar";
+}
+
+<div class="container">
+    <div class="row">
+        <h5>
+            Parámetros de busqueda:
+        </h5>
+    </div>
+    <div class="row">
+        <div class="col-md-1">
+            Fecha:
+        </div>
+        <div class="col-md-2">
+            <input id="txtFechaCriterio" class="form-control" type="date" />
+        </div>
+        <div class="col-md-1">
+            Número de Orden:
+        </div>
+        <div class="col-md-2">
+            <input id="txtNumeroDeOrdenCriterio" class="form-control" type="number" />
+        </div>
+        <div class="col-md-1">
+            Proveedor:
+        </div>
+        <div class="col-md-5">
+            <input id="txtProveedorCriterio" class="form-control" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2">
+            <button id="btnBuscar" class="form-control btn-primary" onclick="BuscarOrdenesDeCompraPorCoincidencia()">Buscar</button>
+        </div>
+    </div>
+    <hr />
+    <div class="row" style="overflow: auto; max-height: 250px;">
+        <table class="table table-bordered" id="tblOrdenesDeCompra">
+            <thead>
+                <tr style="background-color:dimgray;">
+                    <th style="padding: 0px; text-align: center;">Nro. de OC</th>
+                    <th style="padding: 0px; text-align: center;">Fecha</th>
+                    <th style="padding: 0px; text-align: center;">Proveedor</th>
+                    <th style="padding: 0px; text-align: center;">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ bool sombrearLinea = false; }
+                @foreach (var oc in Model.OrdenesPorAprobar)
+                {
+                    string id = oc.Id.ToString();
+                    string color;
+                    @if (sombrearLinea) { color = "gray"; } else { color = "ligthgray"; }
+                    sombrearLinea = !sombrearLinea;
+
+                    <tr id="@id" style="background-color:@color;">
+                        <td style="text-align: center;"><a href="#" onclick="ConfirmarMotivoDeCierre(@id, @oc.NumeroDeOC)"  >@oc.NumeroDeOC</a></td>
+                        <td style="text-align: center;">@oc.Fecha.ToShortDateString()</td>
+                        <td style="text-align: center;">@oc.Proveedor</td>
+                        <td style="text-align: right;">@oc.Total.ToString("n2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="modConfirmarMotivoDeCierre" style="display: none; display: none; position: fixed; top: 0px; left: 0px; background-color: lightgray; opacity: 0.93;">
+    <div id="divConfirmarMotivoDeCierre" style="margin: auto; ">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        Cerrará la orden número @*<span id="txtNumeroDeOrdenDeCompraParaCerrar" style="color:Red;font-size:12px;"></span>*@<input type="text" id="txtNumeroDeOrdenDeCompraParaCerrar" style="color: Red; font-size: 12px; text-align: center;" readonly>
+        <br>
+        <br>
+        <table>
+            <tbody>
+                <tr>
+                    <td style="vertical-align: text-top;">
+                        Motivo de cierre:
+                    </td>
+                    <td>
+                        <textarea id="txtMotivoDeCierre" style="font-size: 12px; height: 100px; width: 400px;" onchange="ActualizarAccion()"></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <br>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align: center;">
+                        <a id="lnkCerrarOrdenDeCompra" >
+                            <input type="submit" value="Confirmar" id="btnConfirmarCerrar" style="font-size:12px;">
+                        </a>
+                        &nbsp;
+                        <input type="submit" value="Cancelar" id="btnCancelarCerrar" style="font-size:12px;" onclick="CancelarCierre()">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="container" id="modalConfirmarMotivoDeCierre" style="display: none; display: none; position: fixed; top: 0px; left: 0px; background-color: lightgray; opacity: 0.93;" >
+
+</div>
+
+<script src="~/js/Compras/OrdenDeCompra.js"></script>
+<script>
+    function ConfirmarMotivoDeCierre(id, numeroDeOrden) {
+        var modConfirmarMotivoDeCierre = document.getElementById('modConfirmarMotivoDeCierre');
+        modConfirmarMotivoDeCierre.style.display = 'block';
+        modConfirmarMotivoDeCierre.style.height = $(window).innerHeight() + 'px';
+        modConfirmarMotivoDeCierre.style.width = $(window).innerWidth() + 'px';
+        modConfirmarMotivoDeCierre.style.zIndex = 9999;
+
+        var divConfirmarMotivoDeCierre = document.getElementById('divConfirmarMotivoDeCierre');
+        divConfirmarMotivoDeCierre.style.height = (($(window).innerHeight() / 2) - 0) + 'px';
+        divConfirmarMotivoDeCierre.style.width = (($(window).innerWidth() / 2) - 0) + 'px';
+
+        $("#txtNumeroDeOrdenDeCompraParaCerrar").attr("title", id);
+        $("#txtNumeroDeOrdenDeCompraParaCerrar").val(numeroDeOrden.toString().padStart(6, '0'));
+    }
+
+    function ActualizarAccion() {
+        $("#lnkCerrarOrdenDeCompra").attr("href", "/Compras/OrdenesDeCompra/Cerrar/CerrarOrden/" + $("#txtNumeroDeOrdenDeCompraParaCerrar").attr("title") + "/" + $("#txtMotivoDeCierre").val());
+        alert('Entró');
+    }
+
+    function CancelarCierre() {
+        var modConfirmarMotivoDeCierre = document.getElementById('modConfirmarMotivoDeCierre');
+        modConfirmarMotivoDeCierre.style.display = 'none';
+    }
+</script>

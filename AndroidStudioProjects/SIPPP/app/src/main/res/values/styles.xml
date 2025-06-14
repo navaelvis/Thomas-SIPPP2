@@ -1,0 +1,44 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+    </style>
+
+    <style name="TemaVentanaDeProgreso" parent="@android:style/Theme.Dialog">
+        <item name="android:alertDialogStyle">@style/EstiloVentanaDeProgreso</item>
+        <item name="android:textColorPrimary">#000000</item>
+    </style>
+
+    <style name="EstiloVentanaDeProgreso">
+        <item name="android:bottomBright">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:bottomDark">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:bottomMedium">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:centerBright">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:centerDark">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:centerMedium">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:fullBright">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:fullDark">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:topBright">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:topDark">@color/colorDeBarraDeOpcionesYEncabezado</item>
+    </style>
+
+    <!--<style name="FullscreenTheme" parent="android:Theme.NoTitleBar">
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowBackground">@null</item>
+        <item name="metaButtonBarStyle">@style/ButtonBar</item>
+        <item name="metaButtonBarButtonStyle">@style/ButtonBarButton</item>
+    </style>-->
+
+    <!-- Backward-compatible version of ?android:attr/buttonBarStyle -->
+    <style name="ButtonBar">
+        <item name="android:paddingLeft">2dp</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingRight">2dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:background">@android:drawable/bottom_bar</item>
+    </style>
+
+    <!-- Backward-compatible version of ?android:attr/buttonBarButtonStyle -->
+    <style name="ButtonBarButton" />
+</resources>

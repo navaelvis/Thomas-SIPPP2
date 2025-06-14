@@ -1,0 +1,280 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:background="#ffffffff"
+tools:context="zupla.sip.sippp.EmpacadorDePPActivity">
+
+    <ImageView
+        android:src="@drawable/logozupla"
+        android:contentDescription="@string/logoZupla"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent" />
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:background="@color/colorDeFondo"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent">
+        <!--Encabezado-->
+        <LinearLayout
+            android:background="@color/colorDeBarraDeOpcionesYEncabezado"
+            android:orientation="horizontal"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:text="@string/inicio"
+                android:textSize="20sp" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:text="@string/separador"
+                android:textSize="20sp" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:text="@string/pp"
+                android:textSize="20sp" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:text="@string/separador"
+                android:textSize="20sp" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:text="@string/empacador"
+                android:textSize="20sp" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:text="@string/separador"
+                android:textSize="20sp" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <Button
+                android:id="@+id/btnSalirDeEmpacadorDePP"
+                android:text="@string/salir"
+                android:paddingLeft="1dp"
+                android:paddingTop="1dp"
+                android:background="@drawable/boton_salir"
+                android:layout_width="70dp"
+                android:layout_height="30dp"
+                android:textSize="22sp" />
+        </LinearLayout>
+        <!--Parámetros de fecha-->
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:background="@color/colorDeBarraDeOpcionesYEncabezado"
+                android:orientation="horizontal"
+                android:layout_height="wrap_content"
+                android:layout_width="fill_parent">
+                <TextView
+                    android:layout_marginTop="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:text="@string/fecha_dos_puntos"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="20sp" />
+                <EditText
+                    android:id="@+id/txtFechaEmpacadorDePP"
+                    android:background="@color/colorDeFondoDeCamposEditables"
+                    android:editable="false"
+                    android:layout_marginTop="10dp"
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content"
+                    android:textSize="20sp" />
+                <TextView
+                    android:layout_marginTop="10dp"
+                    android:layout_marginLeft="20dp"
+                    android:text="@string/turno_dos_puntos"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="20sp"/>
+                <Spinner
+                    android:id="@+id/drpTurnosEmpacadorDePP"
+                    android:layout_marginTop="10dp"
+                    android:layout_width="85dp"
+                    android:layout_height="wrap_content"/>
+                <TextView
+                    android:layout_marginTop="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:text="@string/maquina"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="20sp" />
+                <Spinner
+                    android:id="@+id/drpMaquinasEmpacadorDePP"
+                    android:layout_marginTop="10dp"
+                    android:layout_width="140dp"
+                    android:layout_height="wrap_content"/>
+                <Button
+                    android:id="@+id/btnConsultarEmpacadorDePP"
+                    android:text="@string/consultar"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginLeft="20dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="25sp" />
+                <Spinner
+                    android:id="@+id/drpProductosEmpacadorDePP"
+                    android:visibility="invisible"
+                    android:layout_marginTop="10dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </LinearLayout>
+        <!--Cuerpo de empacador de PP-->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <ListView
+                android:id="@+id/lstOpcionesDeEmpacadorDePP"
+                android:layout_width="220dp"
+                android:layout_height="674dp"
+                android:layout_gravity="left"
+                android:background="@color/colorDeBarraDeOpcionesYEncabezado"
+                android:choiceMode="singleChoice"
+                android:divider="#005875"
+                android:dividerHeight="2dp" />
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="fill_parent"
+                android:layout_height="fill_parent">
+                <FrameLayout
+                    android:id="@+id/fraCajasProducidasDePP"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TableLayout
+                        android:id="@+id/tblEmpacadoresPorCajaDePP"
+                        android:layout_marginLeft="50dp"
+                        android:layout_marginTop="70dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <LinearLayout
+                                android:orientation="horizontal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                >
+                                <TextView
+                                    android:text="@string/empacadora"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:layout_width="220dp"
+                                    android:layout_height="wrap_content"
+                                    android:textSize="20sp" />
+                                <TextView
+                                    android:text="@string/producto"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:layout_width="150dp"
+                                    android:layout_height="wrap_content"
+                                    android:textSize="20sp" />
+                                <TextView
+                                    android:text="@string/cantidad_de_cajas"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content"
+                                    android:textSize="20sp" />
+                            </LinearLayout>
+                        </TableRow>
+                        <TableRow>
+                            <Button
+                                android:id="@+id/btnAgregarCajasPorEmpacadorDePP"
+                                android:text="@string/agregar"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                />
+                        </TableRow>
+                    </TableLayout>
+                </FrameLayout>
+                <FrameLayout
+                    android:id="@+id/fraConteoDeVasosPorEstucheDePP"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TableLayout
+                        android:id="@+id/tblConteoPorEstucheDePP"
+                        android:layout_marginLeft="50dp"
+                        android:layout_marginTop="70dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <LinearLayout
+                                android:orientation="horizontal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                >
+                                <TextView
+                                    android:text="@string/producto"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:layout_width="200dp"
+                                    android:layout_height="wrap_content"
+                                    android:textSize="20sp"
+                                    />
+                                <TextView
+                                    android:text="@string/vasos_x_estuche"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:layout_width="80dp"
+                                    android:layout_height="wrap_content"
+                                    android:textSize="20sp"
+                                    />
+                            </LinearLayout>
+                        </TableRow>
+                        <TableRow>
+                            <Button
+                                android:id="@+id/btnAgregarVasosPorEstucheDePP"
+                                android:text="@string/agregar"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                />
+                        </TableRow>
+                    </TableLayout>
+                </FrameLayout>
+                <Spinner
+                    android:id="@+id/drpEmpacadoresDePP"
+                    android:visibility="invisible"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+                <Spinner
+                    android:id="@+id/drpProductosDePP"
+                    android:visibility="invisible"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView
+            android:id="@+id/lblInfo"
+            android:background="@color/colorDeBarraDeOpcionesYEncabezado"
+            android:textColor="@color/colorDeTextoParaError"
+            android:gravity="center"
+            android:textSize="25sp"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            />
+    </LinearLayout>
+
+</RelativeLayout>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="zupla.sipps" >
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/zupla_app_icon"
+        android:label="@string/app_name"
+        >
+        <activity
+            android:name=".SIPPSActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="landscape" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".LaminacionDePSActivity"
+            android:label="@string/title_activity_laminacion"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen" >
+
+        </activity>
+        <activity
+            android:name=".MaquinaDePSActivity"
+            android:label="@string/title_activity_maquina"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen" >
+
+        </activity>
+        <activity
+            android:name=".EmpacadorDePSActivity"
+            android:label="@string/title_activity_empacador_ps"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen" >
+
+        </activity>
+        <activity
+            android:name=".SelladorDeCajasDePSActivity"
+            android:label="@string/title_activity_sellador_de_cajas"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen" >
+
+        </activity>
+        <activity
+            android:name=".SupervisorDePSActivity"
+            android:label="@string/title_activity_supervisior_de_ps"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen" >
+
+        </activity>
+    </application>
+
+</manifest>

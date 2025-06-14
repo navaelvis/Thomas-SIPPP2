@@ -1,0 +1,49 @@
+﻿@model Modelo.Compras.OrdenDeCompra.comAprobarViewModel;
+@{
+    Layout = "_IntranetResponsive";
+    ViewData["Modulo"] = "Compras | Ordenes de Compra |";
+    ViewData["Opcion"] = "Aprobación";
+}
+
+<div class="container">
+    <div class="row" style="overflow: auto; max-height: 250px;">
+        <table class="table table-bordered" id="tblOrdenesDeCompra">
+            <thead>
+                <tr style="background-color:dimgray;">
+                    <th style="padding: 0px; text-align: center;">Nro. de OC</th>
+                    <th style="padding: 0px; text-align: center;">Fecha</th>
+                    <th style="padding: 0px; text-align: center;">Proveedor</th>
+                    <th style="padding: 0px; text-align: center;">Total</th>
+                    <th style="padding: 0px; text-align: center;">Aprobar</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ bool sombrearLinea = false; }
+                @foreach (var oc in Model.OrdenesPorAprobar)
+                {
+                    string id = oc.Id.ToString();
+                    string color;
+                @if (sombrearLinea) { color = "gray"; } else { color = "ligthgray"; }
+                    sombrearLinea = !sombrearLinea;
+
+                <tr id="@id" style="background-color:@color;">
+                    <td style="text-align: center;"><a href="#" onclick="BuscarDetalleDeOrdenDeCompra(@id)">@oc.NumeroDeOC</a></td>
+                    <td style="text-align: center;">@oc.Fecha.ToShortDateString()</td>
+                    <td style="text-align: center;">@oc.Proveedor</td>
+                    <td style="text-align: right;">@oc.Total.ToString("n2")</td>
+                    <td style="text-align: center;">
+                        <input type="checkbox" id="chkAprobar" onclick="AprobarOrdenDeCompra(@id)">
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="row">
+        <hr />
+        @*@Html.Partial("OrdenDeCompra");*@
+        @Html.Partial("~/Views/Compras/OrdenesDeCompra/OrdenDeCompraParaAprobar.cshtml")
+    </div>
+</div>
+
+<script src="~/js/Compras/OrdenDeCompra.js"></script>

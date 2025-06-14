@@ -1,0 +1,189 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.28803.352
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "Intranet", "http://localhost/Intranet", "{73FD2835-A0A1-4354-BDF4-4AECFB97981E}"
+	ProjectSection(WebsiteProperties) = preProject
+		SccProjectName = "SAK"
+		SccAuxPath = "SAK"
+		SccLocalPath = "SAK"
+		SccProvider = "SAK"
+		UseIISExpress = "false"
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.8"
+		ProjectReferences = "{e54cd771-802b-4e35-bebd-de803aa007e6}|TransversalPartial.dll;{d0ba61ab-f3db-4a82-86d3-a3d7f07f5958}|DominioPartial.dll;{a7ea41f9-a50f-48b5-ad6e-5251ac7b1003}|DatosPartial.dll;{2bfdedf8-d433-4272-92a9-cbf69a380fde}|AplicacionPartial.dll;"
+		Debug.AspNetCompiler.VirtualPath = "/Intranet"
+		Debug.AspNetCompiler.PhysicalPath = "Intranet\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\Intranet\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/Intranet"
+		Release.AspNetCompiler.PhysicalPath = "Intranet\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\Intranet\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		SlnRelativePath = "Intranet\"
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dominio", "Dominio\Dominio.csproj", "{D0BA61AB-F3DB-4A82-86D3-A3D7F07F5958}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Transversal", "Transversal\Transversal.csproj", "{E54CD771-802B-4E35-BEBD-DE803AA007E6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Datos", "Datos\Datos.csproj", "{A7EA41F9-A50F-48B5-AD6E-5251AC7B1003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aplicacion", "Aplicacion\Aplicacion.csproj", "{2BFDEDF8-D433-4272-92A9-CBF69A380FDE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnitTest", "UnitTest\UnitTest.csproj", "{842EF445-9ECC-41C5-9105-4B382857DFF1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Modelo", "Modelo\Modelo.csproj", "{B4A7D0DC-2268-41BE-8CB2-6EC2B4111E1C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IntranetMVC", "IntranetMVC\IntranetMVC.csproj", "{F6D6F700-D517-42F5-A705-CAFE4CCA7D21}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ServiciosWebAPI", "ServiciosWebAPI\ServiciosWebAPI.csproj", "{A67F96B3-0A29-4341-93EA-86DD69F5629A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AplicacionTest", "AplicacionTest\AplicacionTest.csproj", "{AA11F24B-2F05-49EA-A2CD-E53BAA1E5BBE}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MVCDemo", "MVCDemo\MVCDemo.csproj", "{3E5F8B5A-C0F3-42B5-A258-5FB667504C78}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DatosTest", "DatosTest\DatosTest.csproj", "{F6E419ED-317D-41E3-94A1-D8D25D36F32C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AplicacionNETCore", "AplicacionNETCore\AplicacionNETCore.csproj", "{256FC90C-35BE-4A89-9321-805F8B0B39E1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AplicacionTestNETCore", "AplicaionTestNETCore\AplicacionTestNETCore.csproj", "{7AC20C27-CB26-4CAD-88A4-6714A83E906F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DatosNETCore", "DatosNETCore\DatosNETCore.csproj", "{51920864-3E07-45BF-9105-F8164EACB303}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Servicios", "Servicios\Servicios.csproj", "{52F3BFA0-2617-48C3-B515-123FC1F2B4DC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{73FD2835-A0A1-4354-BDF4-4AECFB97981E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{73FD2835-A0A1-4354-BDF4-4AECFB97981E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{73FD2835-A0A1-4354-BDF4-4AECFB97981E}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{73FD2835-A0A1-4354-BDF4-4AECFB97981E}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{D0BA61AB-F3DB-4A82-86D3-A3D7F07F5958}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D0BA61AB-F3DB-4A82-86D3-A3D7F07F5958}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D0BA61AB-F3DB-4A82-86D3-A3D7F07F5958}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D0BA61AB-F3DB-4A82-86D3-A3D7F07F5958}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E54CD771-802B-4E35-BEBD-DE803AA007E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E54CD771-802B-4E35-BEBD-DE803AA007E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E54CD771-802B-4E35-BEBD-DE803AA007E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E54CD771-802B-4E35-BEBD-DE803AA007E6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7EA41F9-A50F-48B5-AD6E-5251AC7B1003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7EA41F9-A50F-48B5-AD6E-5251AC7B1003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7EA41F9-A50F-48B5-AD6E-5251AC7B1003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7EA41F9-A50F-48B5-AD6E-5251AC7B1003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2BFDEDF8-D433-4272-92A9-CBF69A380FDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2BFDEDF8-D433-4272-92A9-CBF69A380FDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2BFDEDF8-D433-4272-92A9-CBF69A380FDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2BFDEDF8-D433-4272-92A9-CBF69A380FDE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{842EF445-9ECC-41C5-9105-4B382857DFF1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{842EF445-9ECC-41C5-9105-4B382857DFF1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{842EF445-9ECC-41C5-9105-4B382857DFF1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{842EF445-9ECC-41C5-9105-4B382857DFF1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B4A7D0DC-2268-41BE-8CB2-6EC2B4111E1C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4A7D0DC-2268-41BE-8CB2-6EC2B4111E1C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4A7D0DC-2268-41BE-8CB2-6EC2B4111E1C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4A7D0DC-2268-41BE-8CB2-6EC2B4111E1C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F6D6F700-D517-42F5-A705-CAFE4CCA7D21}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F6D6F700-D517-42F5-A705-CAFE4CCA7D21}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F6D6F700-D517-42F5-A705-CAFE4CCA7D21}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F6D6F700-D517-42F5-A705-CAFE4CCA7D21}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A67F96B3-0A29-4341-93EA-86DD69F5629A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A67F96B3-0A29-4341-93EA-86DD69F5629A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A67F96B3-0A29-4341-93EA-86DD69F5629A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A67F96B3-0A29-4341-93EA-86DD69F5629A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA11F24B-2F05-49EA-A2CD-E53BAA1E5BBE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA11F24B-2F05-49EA-A2CD-E53BAA1E5BBE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA11F24B-2F05-49EA-A2CD-E53BAA1E5BBE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA11F24B-2F05-49EA-A2CD-E53BAA1E5BBE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E5F8B5A-C0F3-42B5-A258-5FB667504C78}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E5F8B5A-C0F3-42B5-A258-5FB667504C78}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E5F8B5A-C0F3-42B5-A258-5FB667504C78}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E5F8B5A-C0F3-42B5-A258-5FB667504C78}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F6E419ED-317D-41E3-94A1-D8D25D36F32C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F6E419ED-317D-41E3-94A1-D8D25D36F32C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F6E419ED-317D-41E3-94A1-D8D25D36F32C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F6E419ED-317D-41E3-94A1-D8D25D36F32C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{256FC90C-35BE-4A89-9321-805F8B0B39E1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{256FC90C-35BE-4A89-9321-805F8B0B39E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{256FC90C-35BE-4A89-9321-805F8B0B39E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{256FC90C-35BE-4A89-9321-805F8B0B39E1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7AC20C27-CB26-4CAD-88A4-6714A83E906F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7AC20C27-CB26-4CAD-88A4-6714A83E906F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7AC20C27-CB26-4CAD-88A4-6714A83E906F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7AC20C27-CB26-4CAD-88A4-6714A83E906F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{51920864-3E07-45BF-9105-F8164EACB303}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51920864-3E07-45BF-9105-F8164EACB303}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51920864-3E07-45BF-9105-F8164EACB303}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51920864-3E07-45BF-9105-F8164EACB303}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52F3BFA0-2617-48C3-B515-123FC1F2B4DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{52F3BFA0-2617-48C3-B515-123FC1F2B4DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{52F3BFA0-2617-48C3-B515-123FC1F2B4DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{52F3BFA0-2617-48C3-B515-123FC1F2B4DC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B0F481A6-10B4-4886-9B05-5BD4054AA561}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 15
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://navaelvis.visualstudio.com/
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Aplicacion\\Aplicacion.csproj
+		SccProjectName1 = Aplicacion
+		SccLocalPath1 = Aplicacion
+		SccProjectUniqueName2 = Datos\\Datos.csproj
+		SccProjectName2 = Datos
+		SccLocalPath2 = Datos
+		SccProjectUniqueName3 = Dominio\\Dominio.csproj
+		SccProjectName3 = Dominio
+		SccLocalPath3 = Dominio
+		SccProjectUniqueName4 = Transversal\\Transversal.csproj
+		SccProjectName4 = Transversal
+		SccLocalPath4 = Transversal
+		SccProjectUniqueName5 = UnitTest\\UnitTest.csproj
+		SccProjectName5 = UnitTest
+		SccLocalPath5 = UnitTest
+		SccProjectUniqueName6 = Modelo\\Modelo.csproj
+		SccProjectName6 = Modelo
+		SccLocalPath6 = Modelo
+		SccProjectUniqueName7 = IntranetMVC\\IntranetMVC.csproj
+		SccProjectName7 = IntranetMVC
+		SccLocalPath7 = IntranetMVC
+		SccProjectUniqueName8 = ServiciosWebAPI\\ServiciosWebAPI.csproj
+		SccProjectName8 = ServiciosWebAPI
+		SccLocalPath8 = ServiciosWebAPI
+		SccProjectUniqueName9 = AplicacionTest\\AplicacionTest.csproj
+		SccProjectName9 = AplicacionTest
+		SccLocalPath9 = AplicacionTest
+		SccProjectUniqueName10 = MVCDemo\\MVCDemo.csproj
+		SccProjectName10 = MVCDemo
+		SccLocalPath10 = MVCDemo
+		SccProjectUniqueName11 = DatosTest\\DatosTest.csproj
+		SccProjectName11 = DatosTest
+		SccLocalPath11 = DatosTest
+		SccProjectUniqueName12 = DatosNETCore\\DatosNETCore.csproj
+		SccProjectName12 = DatosNETCore
+		SccLocalPath12 = DatosNETCore
+		SccProjectUniqueName13 = Servicios\\Servicios.csproj
+		SccProjectName13 = Servicios
+		SccLocalPath13 = Servicios
+		SccWebProject14 = true
+		SccProjectUniqueName14 = http://localhost/Intranet
+		SccProjectName14 = Intranet
+		SccLocalPath14 = Intranet
+		SccProjectEnlistmentChoice14 = 2
+	EndGlobalSection
+EndGlobal

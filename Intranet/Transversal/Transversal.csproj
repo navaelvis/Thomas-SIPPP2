@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E54CD771-802B-4E35-BEBD-DE803AA007E6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Transversal</RootNamespace>
+    <AssemblyName>TransversalPartial</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=6.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.JsonWebTokens.6.8.0\lib\net45\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=6.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Logging.6.8.0\lib\net45\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=6.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.6.8.0\lib\net45\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=6.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IdentityModel.Tokens.Jwt.6.8.0\lib\net45\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_GlobalResources\Recursos.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Recursos.resx</DependentUpon>
+    </Compile>
+    <Compile Include="DTOs\Compras\DTOArticuloParaRequisicion.cs" />
+    <Compile Include="DTOs\Compras\DTOOrdenDeCompra.cs" />
+    <Compile Include="DTOs\Compras\DTOOrdenDeCompraParaAprobar.cs" />
+    <Compile Include="DTOs\Compras\DTOOrdenDeCompraDetalle.cs" />
+    <Compile Include="DTOs\Compras\DTOPrioridadDeRequicision.cs" />
+    <Compile Include="DTOs\Compras\DTOProveedorParaOrdenDeCompra.cs" />
+    <Compile Include="DTOs\Compras\DTORequisicionDeCompra.cs" />
+    <Compile Include="DTOs\General\DTOAutorizacion.cs" />
+    <Compile Include="DTOs\General\DTODiasHabilesPorMes.cs" />
+    <Compile Include="DTOs\General\DTOUsuario.cs" />
+    <Compile Include="DTOs\Inventario\DTOArticuloParaOrdenDeCompra.cs" />
+    <Compile Include="DTOs\Inventario\DTOPasillo.cs" />
+    <Compile Include="DTOs\Inventario\DTOPasillos.cs" />
+    <Compile Include="DTOs\Inventario\DTOInventarioDeBobinasPorProductoDeSupervisorDePS.cs" />
+    <Compile Include="DTOs\Inventario\DTOInventarioDeBobinasDeSupervisorDePS.cs" />
+    <Compile Include="DTOs\Inventario\DTOCartonBobinaDeIngenieroDeOperacionesDePP2.cs" />
+    <Compile Include="DTOs\Inventario\DTOBobinaExistencia.cs" />
+    <Compile Include="DTOs\Inventario\DTOTrasladoMateriaPrimaDetalle.cs" />
+    <Compile Include="DTOs\Inventario\DTOTipoMateriaPrimaExistencia.cs" />
+    <Compile Include="DTOs\Inventario\DTOMateriaPrimaRequisicionDetalle.cs" />
+    <Compile Include="DTOs\Inventario\DTOProductoCartonBolsa.cs" />
+    <Compile Include="DTOs\Inventario\DTOArticuloCantidad.cs" />
+    <Compile Include="DTOs\Inventario\DTOArticuloExistencia.cs" />
+    <Compile Include="DTOs\DTOPesoPromDiario.cs" />
+    <Compile Include="DTOs\Operaciones\DTOBobinaDeEmpaque.cs" />
+    <Compile Include="DTOs\Operaciones\DTOBobinaUtilizada.cs" />
+    <Compile Include="DTOs\Operaciones\DTOInsumos.cs" />
+    <Compile Include="DTOs\Operaciones\DTOMateriaPrima.cs" />
+    <Compile Include="DTOs\Operaciones\DTOParadaParaMantenimiento.cs" />
+    <Compile Include="DTOs\Operaciones\DTOTraza.cs" />
+    <Compile Include="DTOs\Operaciones\DTOUbicacion.cs" />
+    <Compile Include="DTOs\Operaciones\DTOCodigoDeBolsa.cs" />
+    <Compile Include="DTOs\Operaciones\DTOCodigoDeCarton.cs" />
+    <Compile Include="DTOs\Operaciones\DTOTipoDeMateriaPrima.cs" />
+    <Compile Include="DTOs\Operaciones\DTOAusencia.cs" />
+    <Compile Include="DTOs\Operaciones\DTOTiposDeAusencias.cs" />
+    <Compile Include="DTOs\Operaciones\DTOLaminadora.cs" />
+    <Compile Include="DTOs\Operaciones\DTOCausaParada.cs" />
+    <Compile Include="DTOs\Operaciones\DTOGrupoCausaParada.cs" />
+    <Compile Include="DTOs\Operaciones\DTOMaquinaProducto.cs" />
+    <Compile Include="DTOs\Operaciones\DTOProducto.cs" />
+    <Compile Include="DTOs\Operaciones\DTOMaquina.cs" />
+    <Compile Include="DTOs\Operaciones\DTOSubGrupoCausaParada.cs" />
+    <Compile Include="DTOs\Operaciones\DTOTurno.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Empacado\DTOCajasSelladasDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Laminacion\DTOLotesColoranteYPSDeLaminacionDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Laminacion\DTOSacosEstibasDeLaminacion.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Laminacion\DTOTemperaturasDeLaminadora.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Laminacion\DTOBobinaDeLaminacionDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Laminacion\DTOParametroDeLaminadora.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Empacado\DTOConteoDeVaososPorEstucheDeEmpacadorDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Empacado\DTOCajasProducidasDeEmpacadorDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Termoformado\DTOHoraDeArranqueSacosDeJ600YParametrosDeMaquinaDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Termoformado\DTOControlDeJ600DeMaquinaDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Termoformado\DTOBobinaNoConformeDeMaquinaDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Termoformado\DTOBobinaUtilizadaDeMaquinaDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Termoformado\DTOParadaDeMaquinaDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Empacado\DTOParametrosDeEmpacadoDeOperadorDeLineaDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Laminacion\DTOMuestrasDeLaminaDeOperadorDeLineaDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Laminacion\DTOParametrosDeLaminacionDePP2.cs" />
+    <Compile Include="DTOs\Inventario\DTOBobinaDeIngenieroDeOperacionesDePP2.cs" />
+    <Compile Include="DTOs\Inventario\DTOCartonDeIngenieroDeOperacionesDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Termoformado\DTOAyudanteDeLineaDeOperadorDeLineaDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Termoformado\DTODesperdicioDeIngenieroDeOperacionesDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Termoformado\DTOKgProcesadosDeOperadorDeLineaDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Termoformado\DTOPesoPromedioDeIngenieroDeOperacionesDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Termoformado\DTOMateriaPrimaDeIngenieroDeOperacionesDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Termoformado\DTOProduccionDeIngenieroDeOperacionesDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Termoformado\DTOParadaDeOperadorDeLineaDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Termoformado\DTOMateriaPrimaDeOperadorDeLineaDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Termoformado\DTOHoraDeArranqueParametrosDeOperadorDeLineaDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Consultas\DTOIndicadoresDeGestionDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Empacado\DTOCajasProducidasDeEmpacadorDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Laminacion\DTODesperdicioDeLaminacionDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Laminacion\DTOParametrosDeLaminacionDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Laminacion\DTOBobinaDeLaminacionDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Laminacion\DTOLotesDeMateriaPrimaDeLaminacionDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Laminacion\DTOMolidoVirgenYTipoDeMateriaPrimaDeLaminacionDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOCajasSelladasDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOControlDePesoDeSupervisorDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOControlDePesoDeMaquinaDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOBobinaNoConformeDeMaquinaDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOBobinaUtilizadaDeMaquinaDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOHoraDeArranqueParametrosDeMaquinaDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOParadaDeMaquinaDePP.cs" />
+    <Compile Include="DTOs\RRHH\DTOTrabajador.cs" />
+    <Compile Include="DTOs\SGC\DTOProceso.cs" />
+    <Compile Include="DTOs\Ventas\DTOCuota.cs" />
+    <Compile Include="DTOs\Ventas\DTODetalleDeCobranza.cs" />
+    <Compile Include="DTOs\Ventas\DTOEstadoDeCobranza.cs" />
+    <Compile Include="DTOs\Ventas\DTOResumenDeCobranza.cs" />
+    <Compile Include="DTOs\Ventas\DTOResumenDeResultado.cs" />
+    <Compile Include="DTOs\Ventas\DTOCajasPorCategoria.cs" />
+    <Compile Include="DTOs\Ventas\DTOEvaluacionClienteTransportista.cs" />
+    <Compile Include="DTOs\Ventas\DTOResultadoCuotasPorRuta.cs" />
+    <Compile Include="DTOs\Ventas\DTOVenProducto.cs" />
+    <Compile Include="Enums\Enums.cs" />
+    <Compile Include="Excepciones\ExcepcionesDeDominio.cs" />
+    <Compile Include="Excepciones\ExcepcionesDeAplicacion.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utilities\JwtAuthenticationManager.cs" />
+    <Compile Include="Utilities\Utilities.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="App_GlobalResources\Recursos.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Recursos.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

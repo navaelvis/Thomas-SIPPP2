@@ -1,0 +1,73 @@
+﻿@model Modelo.Compras.Requisicion.comCerrarRequisicionDeCompraViewModel;
+@{
+    Layout = "_IntranetResponsive";
+    ViewData["Modulo"] = "Compras | Requisiciones de Compra |";
+    ViewData["Opcion"] = "Cerrar";
+}
+
+<div class="container">
+    <form id="frmFecha" method="post" action="/Compras/Requisicion/BuscarRequisicionesEnProceso">
+        <div class="row">
+            <div class="col-md-12">
+                <fieldset>
+                    <legend>Par&aacute;metros de busqueda:</legend>
+                    <div class="row">
+                        <div class="col-md-2">
+                            Fecha:
+                        </div>
+                        <div class="col-md-2">
+                            <input type="date" name="fecha" />
+                        </div>
+                        <div class="col-md-2">
+                            N° de requisici&oacute;n:
+                        </div>
+                        <div class="col-md-2">
+                            <input type="number" name="id" />
+                        </div>
+                        <div class="col-md-2">
+                            Solicitante:
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" name="solicitante" />
+                        </div>
+                    </div>
+                </fieldset>
+                <br />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12" >
+                <button class="btn btn-primary" type="submit" id="btnBuscar">Buscar</button>
+            </div>
+        </div>
+    </form>
+    <br />
+    Requisiciones en proceso:
+    <div class="row">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Solicitante</th>
+                    <th scope="col">Uso</th>
+                    <th scope="col">Cerrar</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    foreach (Transversal.DTOs.Compras.DTORequisicionDeCompra item in Model.RequisicionesEnProceso)
+                    {
+                        <tr>
+                            <th scope="row">@item.Id</th>
+                            <td>@item.Fecha.ToShortDateString()</td>
+                            <td>@item.Solicitante</td>
+                            <td>@item.Uso</td>
+                            <td><input type="checkbox" /></td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

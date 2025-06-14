@@ -1,0 +1,223 @@
+﻿@model Modelo.Operaciones.Polipropileno.Consultas.opeIndicadoresDeGestionPPViewModel
+
+@{
+    Layout = "_IntranetResponsive";
+    ViewData["Modulo"] = "Operaciones | Polipropileno | Consultas |";
+    ViewData["Opcion"] = "Indicadores de Gestión de PP";
+}
+
+<div class="container" >
+    <div class="row">
+        <div class="col-md-2" >
+            <table cellpadding="0" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td style="border-width: 1px; border-style: double; border-color: gray; background-color: dimgray; width: 60px;">Año</td>
+                        <td style="border-width: 1px; border-style: double; border-color: gray;">
+                            <select id="drpAno" style="width: 110px; border:none;" onchange="ObtenerIndicadoresDeGestion()">
+                                @{
+                                    for(int ano = System.DateTime.Now.Year; ano >= 2014; ano--)
+                                    {
+                                        if(ano == Model.Ano)
+                                        {
+                                    <option selected>@ano</option>
+                                        }
+                                        else
+                                        {
+                                    <option >@ano</option>
+                                        }
+                                    }
+                                }
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width: 1px; border-style: double; border-color: gray; background-color: dimgray; width: 60px;">Mes</td>
+                        <td style="border-width: 1px; border-style: double; border-color: gray;">
+                            <select id="drpMes" style="width: 110px; border: none;" onchange="ObtenerIndicadoresDeGestion()">
+                                @{
+                                    for(int mes = 1; mes <= 12; mes++)
+                                    {
+                                        string strMes = ((IntranetMVC.Utilidades.Mes)mes).ToString();
+                                        if(strMes == Model.Mes)
+                                        {
+                                    <option selected>@Model.Mes</option>
+                                        }
+                                        else
+                                        {
+                                    <option>@strMes</option>
+                                        }
+                                    }
+                                }
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <br />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <table>
+                <tbody>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; text-align: center; background-color: dimgray;" colspan="3"><b>Indicadores de Gestión de PP</b></td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Cajas programadas del mes:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtProgramadasMes" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.ProgramadasAlMes" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;">
+                            Cajas programadas al:
+                        </td>
+                        <td rowspan="2" style="border-width:1px; border-style:double; border-color:white;">
+                            <form id="frmFecha" method="post" action="/Operaciones/Polipropileno/Consultas">
+                                <input id="txtFechaProgramadas" name="fecha" type="date" min="2015-01-01" style="text-align: center; width: 125px; border: none;" value="@Model.FechaProgramadasAl" onchange="ObtenerIndicadoresDeGestionAlDia()" />
+                            </form>
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtProgramadasAl" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.ProgramadasAl" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;">
+                            Cajas producidas al:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtProducidasAl" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.ProducidasAl" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Eficacia:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtEficacia" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.Eficacia" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Saldo:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtSaldo" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.Saldo" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Promedio de Cajas/día:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtPromedioCajasDias" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.PromedioDeCajasPorDia" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Promedio de Empacadoras:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtPromedioEmpacadoras" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.PromedioDeEmpacadoresPorDia" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Promedio de Cajas/día/Empacadora:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtPromedioCajasDiasEmpacador" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.PromedioDeCajasPorDiaPorEmpacadoras" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; text-align: center; background-color: dimgray;" colspan="3"><b>Rendimiento en Laminación</b></td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Bobinas:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtBobinas" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.Bobinas" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Kg. transformados:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtKgTransformados" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.KgTransformados" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Velocidad promedio de la Extrusora:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtVelocidadPromedioDeLaExtrusora" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.VelocidadPromedioDeLaExtrusora" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Tiempo de fabricación promedio por Bobina:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtPromedioPorBobina" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.TiempoDeFabricacionPromedioPorBobina" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Kg. transformados por hora:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtKgTransformadosPorHora" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.KgTransformadosPorHora" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; text-align: center; background-color: dimgray;" colspan="3"><b>Materia Prima transformada</b></td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Materia Prima transformada:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtMateriaPrimaTransformada" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.MateriaPrimaTransformada" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Peso promedio de caja:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtPesoPromedioDeCaja" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.PesoPromedioPorCaja" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; text-align: center; background-color: dimgray;" colspan="3"><b>Relación de Ausencia</b></td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Empacadores:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtEmpacadores" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.Empacadores" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border-width:1px; border-style:double; border-color:white; padding-left: 5px;" colspan="2">
+                            Operadores:
+                        </td>
+                        <td style="border-width:1px; border-style:double; border-color:white;">
+                            <input id="txtOperadores" type="text" style="text-align: center; width: 90px; border: none;" readonly value="@Model.Operadores" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/Operaciones/Polipropileno/ConsultasPP.js"></script>

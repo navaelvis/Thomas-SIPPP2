@@ -1,0 +1,27 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <style name="TemaVentanaDeProgreso" parent="@android:style/Theme.Dialog">
+        <item name="android:alertDialogStyle">@style/EstiloVentanaDeProgreso</item>
+        <item name="android:textColorPrimary">#000000</item>
+    </style>
+
+    <style name="EstiloVentanaDeProgreso">
+        <item name="android:bottomBright">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:bottomDark">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:bottomMedium">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:centerBright">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:centerDark">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:centerMedium">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:fullBright">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:fullDark">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:topBright">@color/colorDeBarraDeOpcionesYEncabezado</item>
+        <item name="android:topDark">@color/colorDeBarraDeOpcionesYEncabezado</item>
+    </style>
+</resources>

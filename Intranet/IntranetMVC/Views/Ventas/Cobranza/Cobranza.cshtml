@@ -1,0 +1,184 @@
+﻿@{
+    Layout = "_IntranetResponsive";
+    ViewData["Modulo"] = "Mercadeo y Ventas | Cobranza |";
+    ViewData["Opcion"] = "Estado de Cobranza";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-3">
+            <form method="post" >
+                <table cellpadding="0" cellspacing="0">
+                    <tbody>
+                        <tr>
+                            <td style="border-width: 1px; border-style: double; border-color: gray; background-color: dimgray; width: 60px; font-weight: bold; padding: 4px;">Período</td>
+                            <td style="border-width: 1px; border-style: double; border-color: gray;">
+                                <select id="drpAno" style="width: 110px; height: 27px; border:none; text-align-last: center;" onchange="SeleccionarPeriodo(this)">
+                                    @{
+                                    for (int ano = System.DateTime.Now.Year; ano >= 2014; ano--)
+                                    {
+                                        if (ano == Model.Ano)
+                                        {
+                                        <option value="@ano" selected>@ano</option>
+                                        }
+                                        else
+                                        {
+                                        <option value="@ano">@ano</option>
+                                        }
+                                    }
+                                    }
+                                </select>
+                                <input type="hidden" name="ano" value="@Model.Ano" />
+                            </td>
+                            <td style="border-width: 1px; border-style: double; border-color: gray;">
+                                <select id="drpMes" style="width: 110px; height: 27px; border: none; text-align-last: center;" onchange="SeleccionarPeriodo(this)">
+                                    @{
+                                    for (int mes = 1; mes <= 12; mes++)
+                                    {
+                                        string strMes = ((IntranetMVC.Utilidades.Mes)mes).ToString();
+                                        if (strMes == Model.Mes)
+                                        {
+                                        <option value="@mes" selected>@Model.Mes</option>
+                                        }
+                                        else
+                                        {
+                                        <option value="@mes">@strMes</option>
+                                        }
+                                    }
+                                    }
+                                </select>
+                                @{
+                                    int _mes = (int)(IntranetMVC.Utilidades.Mes)Enum.Parse(typeof(IntranetMVC.Utilidades.Mes), Model.Mes);
+
+                                    <input type="hidden" name="mes" value="@_mes" />
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><br /></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input class="btn-primary" type="submit" value="Consultar" onclick="MostrarBarraDeProgreso()" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </form>
+            <br />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <table style="text-align: center; margin: auto;">
+                <thead>
+                    <tr>
+                        <th colspan="7" style="background-color: #8db4e3; border: 1px groove black;">Resumen de cobranza</th>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #8db4e3; border: 1px groove black;">Ruta</th>
+                        <th style="background-color: #8db4e3; border: 1px groove black;">Cuota</th>
+                        <th style="background-color: #8db4e3; border: 1px groove black;">Cobrado</th>
+                        <th style="background-color: #8db4e3; border: 1px groove black;">Cumplimiento</th>
+                        @if (!Model.EsMovil)
+                        {
+                        <th style="background-color: #8db4e3; border: 1px groove black;">Dias calle</th>
+                        <th style="background-color: #8db4e3; border: 1px groove black;">Dias calle<br />sin cadenas</th>
+                        <th style="background-color: #8db4e3; border: 1px groove black;">Dias calle<br />solo cadenas</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        bool sombrearLinea = true;
+
+                        foreach (var ruta in Model.Resumen)
+                        {
+                            sombrearLinea = !sombrearLinea;
+                            string color = sombrearLinea ? "lightgray" : "white";
+
+                        <tr style="background-color: @color;">
+                            <td style="border: 1px groove black;">@ruta.Ruta</td>
+                            <td style="text-align: right; border: 1px groove black;">@(ruta.Cuota > 0 ? string.Format("{0:n2}", ruta.Cuota) : "")</td>
+                            <td style="text-align: right; border: 1px groove black;">@(ruta.Cuota > 0 ? string.Format("{0:n2}", ruta.Cobrado) : "")</td>
+                            <td style="text-align: right; border: 1px groove black;">@(ruta.Cuota > 0 ? string.Format("{0:p}", ruta.Cumplimiento) : "")</td>
+                            @if (!Model.EsMovil)
+                                {
+                            <td style="text-align: right; border: 1px groove black;">@(ruta.DiasCalle > 0 ? string.Format("{0:n2}", ruta.DiasCalle) : "")</td>
+                            <td style="text-align: right; border: 1px groove black;">@(ruta.DiasCalle > 0 ? string.Format("{0:n2}", ruta.DiasCalleSinCadena) : "")</td>
+                            <td style="text-align: right; border: 1px groove black;">@(ruta.DiasCalle > 0 ? string.Format("{0:n2}", ruta.DiasCalleSoloCadena) : "")</td>
+                                }
+                        </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-12">
+            <div class="accordion" id="accordionExample" style="background-color: white;">
+                @foreach (var ruta in Model.Resumen)
+                {
+                    string idTabRuta = "idTabRuta" + ruta.Ruta.ToString().PadLeft(2, '0');
+                    string collapseRuta = "collapseRuta" + ruta.Ruta.ToString().PadLeft(2, '0');
+
+                <div id="@idTabRuta" style="background-color:lightgray; border-width: 1px; border-style: groove; border-color: rgba(0, 0, 0, 0.125); text-align-last: center;">
+                    <button class="btn btn-link btn-block text-left" type="button" data-toggle="collapse" data-target="#@collapseRuta" aria-expanded="false" aria-controls="@collapseRuta">
+                        <u>Ruta @ruta.Ruta.ToString().PadLeft(2, '0')</u>
+                    </button>
+                </div>
+                <div id="@collapseRuta" class="collapse" aria-labelledby="headingOne" data-parent="#accordionExample">
+                    <table style="text-align: center; margin: auto;">
+                        <thead style="background-color: #8db4e3;">
+                            <tr>
+                                <th style="background-color: #8db4e3; border: 1px groove black;">Cliente</th>
+                                <th style="background-color: #8db4e3; border: 1px groove black;">Factura</th>
+                                <th style="background-color: #8db4e3; border: 1px groove black;">Fecha</th>
+                                <th style="background-color: #8db4e3; border: 1px groove black;">Total</th>
+                                <th style="background-color: #8db4e3; border: 1px groove black;">Cobrado</th>
+                                @if (!Model.EsMovil)
+                                    {
+                                <th style="background-color: #8db4e3; border: 1px groove black;">Fecha de<br />recepción</th>
+                                <th style="background-color: #8db4e3; border: 1px groove black;">Fecha de<br />pago</th>
+                                <th style="background-color: #8db4e3; border: 1px groove black;">Dias calle</th>
+                                <th style="background-color: #8db4e3; border: 1px groove black;">Dias calle<br />sin cadenas</th>
+                                <th style="background-color: #8db4e3; border: 1px groove black;">Dias calle<br />solo cadenas</th>
+                                    }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                foreach (var detalleDeRuta in Model.Detalle)
+                                {
+                                    if (detalleDeRuta.Ruta.CompareTo(ruta.Ruta) != 0)
+                                        continue;
+
+                                    <tr style="background-color: @detalleDeRuta.ColorDeFondo; color: @detalleDeRuta.ColorDeLetra;">
+                                        <td style="border: 1px groove black; width: 50px;">@detalleDeRuta.Cliente</td>
+                                        <td style="border: 1px groove black;">@detalleDeRuta.Factura.Substring(4)</td>
+                                        <td style="border: 1px groove black;">@detalleDeRuta.Fecha.ToShortDateString()</td>
+                                        <td style="text-align: right; border: 1px groove black;">@string.Format("{0:n2}", detalleDeRuta.Total)</td>
+                                        <td style="text-align: right; border: 1px groove black;">@string.Format("{0:n2}", detalleDeRuta.Cobrado)</td>
+                                        @if (!Model.EsMovil)
+                                        {
+                                            <td style="text-align: center; border: 1px groove black;">@detalleDeRuta.FechaDeRecepcion</td>
+                                            <td style="text-align: center; border: 1px groove black;">@detalleDeRuta.FechaDePago</td>
+                                            <td style="text-align: right; border: 1px groove black;">@detalleDeRuta.DiasCalle</td>
+                                            <td style="text-align: right; border: 1px groove black;">@detalleDeRuta.DiasCalleSinCadena</td>
+                                            <td style="text-align: right; border: 1px groove black;">@detalleDeRuta.DiasCalleSoloCadena</td>
+                                        }
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/Ventas/Cobranza.js" ></script>

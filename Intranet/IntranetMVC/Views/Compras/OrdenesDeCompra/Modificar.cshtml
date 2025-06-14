@@ -1,0 +1,182 @@
+﻿@model Modelo.Compras.OrdenDeCompra.comOrdenDeCompraViewModel;
+@{
+    Layout = "_IntranetResponsive";
+    ViewData["Modulo"] = "Compras | Ordenes de Compra |";
+    ViewData["Opcion"] = "Modificar";
+}
+
+<script>
+    window.onload = function () {
+        this.BuscarProveedoresYArticulos();
+    }
+</script>
+
+<div class="container">
+    @*<div class="row">
+            <div class="col-md-12 text-center">
+                <label asp-for="Info"></label>
+            </div>
+        </div>*@
+    <div class="row">
+        <div class="col-md-2">
+            N&ordm; de OC:
+        </div>
+        <div class="col-md-2">
+            <input id="txtNumeroDeOrdenDeCompra" class="form-control" type="text" style="text-align: center; font-weight: bold;" placeholder="N&ordm; de OC" title="0" onkeyup="BuscarDetalleDeOrdenDeCompraPorNumeroDeOrden()" >
+        </div>
+        <div class="col-md-5">
+
+        </div>
+        <div class="col-md-1">
+            N&ordm; Cot.:
+        </div>
+        <div class="col-md-2">
+            <input id="txtCotizacion" class="form-control" type="text" placeholder="N&ordm; Cot." style="text-align: center;">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2">
+            Proveedor:
+        </div>
+        <div class="col-md-7">
+            <input id="Proveedor" class="form-control" type="text" placeholder="Proveedor" readonly>
+        </div>
+        <div class="col-md-1">
+            Rif:
+        </div>
+        <div class="col-md-2">
+            <input id="txtRif" class="form-control" type="text" placeholder="Rif" readonly>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2">
+            Direcci&oacute;n:
+        </div>
+        <div class="col-md-10">
+            <input id="txtDireccion" class="form-control" type="text" placeholder="Direcci&oacute;n" readonly>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2">
+            Persona de contacto:
+        </div>
+        <div class="col-md-7">
+            <input id="txtPersonaDeContacto" class="form-control" type="text" placeholder="Persona de contacto" >
+        </div>
+        <div class="col-md-1">
+            Tel&eacute;fono:
+        </div>
+        <div class="col-md-2">
+            <input id="txtTelefonos" class="form-control" type="text" placeholder="Tel&eacute;fono">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2">
+            Grupo de proveedor:
+        </div>
+        <div class="col-md-10">
+            <input id="GruposDeProveedor" class="form-control" type="text" placeholder="Grupo de proveedor" readonly>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-9">
+
+        </div>
+        <div class="col-md-1">
+            Tasa:
+        </div>
+        <div class="col-md-2">
+            <input id="txtTasaDeCambio" class="form-control" type="text" placeholder="Tasa" style="text-align: center;">
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-md-12">
+            <fieldset style="background-color:aliceblue;text-align:center;border-radius:5px;">
+                <legend style="font-size:medium;text-align:center;">Art&iacute;culo(s)</legend>
+                <table class="table table-bordered" id="tblArticulos" cellpadding="0" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Art&iacute;culo</th>
+                            <th>Cantidad</th>
+                            <th>Precio</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2 ">
+            <button id="btnAgregarArticulo" class="form-control btn-secondary" onclick="AgregarArticuloEnOrdenDeCompra()" style="display: none;">Agregar art&iacute;culo</button>
+        </div>
+        <div class="col-md-5"></div>
+        <div class="col-md-2" style="text-align:center;">Subtotal</div>
+        <div class="col-md-3">
+            <input class="form-control" type="text" id="txtSubTotal" placeholder="" readonly style="text-align: right;">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-7"></div>
+        <div class="col-md-2" style="text-align:center;">I.V.A. <label id="lblAlicuotaIVA" for="AlicuotaDeIVA">@Model.AlicuotaDeIVA</label>%</div>
+        <div class="col-md-3">
+            <input class="form-control" type="text" id="txtIVA" placeholder="" readonly style="text-align: right;">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-7"></div>
+        <div class="col-md-2" style="text-align:center;"><b>Total</b></div>
+        <div class="col-md-3">
+            <input class="form-control" type="text" id="txtTotal" placeholder="" readonly style="text-align: right; font-weight: bold;">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 form-group">
+            <label for="txtObservacion">Observaci&oacute;n:</label>
+            <textarea class="form-control" type="text" id="txtObservacion" placeholder="Observaci&oacute;n" style="max-height: 250px;"></textarea>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label for="Solicitante">Solicitante:</label>
+            <select id="Solicitantes" class="form-control" onchange="HabilitarBotonGuardar()">
+                <option value="0">Seleccione...</option>
+                @{
+                    foreach (var usuario in Model.Solicitantes)
+                    {
+                        <option value="@usuario.Item1">@usuario.Item2</option>
+                    }
+                }
+            </select>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>O/C completa:</label>
+            <div>
+                <input type="radio" asp-for="Completa" value="True" id="radSi" />Si
+                &nbsp;
+                <input type="radio" asp-for="Completa" value="False" id="radNo" />No
+            </div>
+        </div>
+        <br />
+    </div>
+    @*<div class="row">
+            <div class="col-md-12 text-center">
+                <label asp-for="Info"></label>
+            </div>
+        </div>*@
+    <div class="row">
+        <div class="col-md-6 text-center">
+            <button id="btnGuardarOrdenDeCompra" class="form-control btn-primary" style="display: none;" onclick="GuardarOrdenDeCompra()">Guardar</button>
+        </div>
+        <div class="col-md-6 text-center">
+            <button id="btnCancelarOrdenDeCompra" class="form-control btn-secondary">Cancelar</button>
+        </div>
+    </div>
+</div>
+<script src="~/js/Compras/OrdenDeCompra.js"></script>

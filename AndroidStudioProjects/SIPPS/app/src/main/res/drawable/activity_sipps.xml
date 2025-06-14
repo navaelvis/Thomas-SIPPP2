@@ -1,0 +1,166 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/colorDeFondoBlanco"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    tools:context=".SIPPSActivity">
+
+    <ImageView
+        android:src="@drawable/logozuplagrande"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent" />
+
+    <FrameLayout
+        android:background="@color/colorDeFondo"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent">
+        <TableLayout
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent">
+            <TableRow>
+                android:layout_weight="0.05">
+                <TextView
+                    android:layout_weight="1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </TableRow>
+            <TableRow
+                android:layout_weight="0.3"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+                <TextView
+                    android:layout_weight="0.2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+                <Button
+                    android:background="@drawable/boton_de_rol_con_transparencia_y_esquinas_redondeadas"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:textAllCaps="false"
+                    android:text="@string/operador_laminadora"
+                    android:id="@+id/btnOperadorDeLaminacionDePS"
+                    android:layout_weight="0.3"
+                    android:textSize="25dp"
+                    android:textStyle="bold"
+                    android:textColor="#FFDCDCDC" />
+                <TextView
+                    android:layout_weight="0.2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+                <Button
+                    android:background="@drawable/boton_de_rol_con_transparencia_y_esquinas_redondeadas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="fill_parent"
+                    android:textAllCaps="false"
+                    android:text="@string/operador_maquina"
+                    android:id="@+id/btnOperadorDeMaquinaDePS"
+                    android:layout_weight="0.3"
+                    android:textSize="25dp"
+                    android:textStyle="bold"
+                    android:textColor="#FFDCDCDC" />
+                <TextView
+                    android:layout_weight="0.2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </TableRow>
+            <TableRow>
+                android:layout_weight="0.05">
+                <TextView
+                    android:layout_weight="1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </TableRow>
+            <TableRow
+                android:layout_weight="0.3">
+                <TextView
+                    android:layout_weight="0.2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+                <Button
+                    android:background="@drawable/boton_de_rol_con_transparencia_y_esquinas_redondeadas"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:textAllCaps="false"
+                    android:text="@string/empacador"
+                    android:id="@+id/btnEmpacadorDePS"
+                    android:layout_weight="0.3"
+                    android:textSize="25dp"
+                    android:textStyle="bold"
+                    android:textColor="#FFDCDCDC" />
+                <TextView
+                    android:layout_weight="0.2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+                <Button
+                    android:background="@drawable/boton_de_rol_con_transparencia_y_esquinas_redondeadas"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:textAllCaps="false"
+                    android:text="@string/sellador_de_cajas"
+                    android:id="@+id/btnSelladorDeCajasPS"
+                    android:layout_weight="0.3"
+                    android:textSize="25dp"
+                    android:textStyle="bold"
+                    android:textColor="#FFDCDCDC" />
+                <TextView
+                    android:layout_weight="0.2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </TableRow>
+            <TableRow>
+                android:layout_weight="0.05">
+                <TextView
+                    android:layout_weight="1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </TableRow>
+            <TableRow
+                android:layout_weight="0.3">
+                <TextView
+                    android:layout_weight="0.2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+                <Button
+                    android:background="@drawable/boton_de_rol_con_transparencia_y_esquinas_redondeadas"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:textAllCaps="false"
+                    android:text="@string/supervisor"
+                    android:id="@+id/btnSupervisorDePS"
+                    android:layout_weight="0.3"
+                    android:textSize="25dp"
+                    android:textStyle="bold"
+                    android:textColor="#FFDCDCDC" />
+                <TextView
+                    android:layout_weight="0.2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+                <Button
+                    android:background="@drawable/boton_de_rol_con_transparencia_y_esquinas_redondeadas"
+                    android:visibility="invisible"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:textAllCaps="false"
+                    android:text=""
+                    android:id="@+id/button6"
+                    android:layout_weight="0.3"/>
+                <TextView
+                    android:layout_weight="0.2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </TableRow>
+            <TableRow>
+                android:layout_weight="0.05">
+                <TextView
+                    android:layout_weight="1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </TableRow>
+        </TableLayout>
+    </FrameLayout>
+
+</RelativeLayout>
+
+</selector>
