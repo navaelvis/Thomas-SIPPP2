@@ -129,7 +129,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosLunes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasLunes" runat="server" Text='<%# Bind("cajasLunes") %>' Width="40px" Font-Size="12px" ToolTip='<%# Bind("lunesEditable") %>' Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosLunes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasLunes" runat="server" Text='<%# Bind("cajasLunes") %>' Width="40px" Font-Size="12px" ToolTip='<%# Bind("idLunes") %>' Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoLunes" runat="server" Text='<%# Bind("idProductoLunes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -151,7 +151,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosMartes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMartes" runat="server" Text='<%# Bind("cajasMartes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosMartes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMartes" runat="server" Text='<%# Bind("cajasMartes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idMartes") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoMartes" runat="server" Text='<%# Bind("idProductoMartes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -173,7 +173,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosMiercoles" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMiercoles" runat="server" Text='<%# Bind("cajasMiercoles") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosMiercoles" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMiercoles" runat="server" Text='<%# Bind("cajasMiercoles") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idMiercoles") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoMiercoles" runat="server" Text='<%# Bind("idProductoMiercoles") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -195,7 +195,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosJueves" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasJueves" runat="server" Text='<%# Bind("cajasJueves") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosJueves" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasJueves" runat="server" Text='<%# Bind("cajasJueves") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idJueves") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoJueves" runat="server" Text='<%# Bind("idProductoJueves") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -217,7 +217,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosViernes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasViernes" runat="server" Text='<%# Bind("cajasViernes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosViernes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasViernes" runat="server" Text='<%# Bind("cajasViernes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idViernes") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoViernes" runat="server" Text='<%# Bind("idProductoViernes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -340,7 +340,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosLunes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasLunes" runat="server" Text='<%# Bind("cajasLunes") %>' Width="40px" Font-Size="12px" ToolTip='<%# Bind("lunesEditable") %>' Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosLunes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasLunes" runat="server" Text='<%# Bind("cajasLunes") %>' Width="40px" Font-Size="12px" ToolTip='<%# Bind("idLunes") %>' Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoLunes" runat="server" Text='<%# Bind("idProductoLunes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -362,7 +362,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosMartes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMartes" runat="server" Text='<%# Bind("cajasMartes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosMartes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMartes" runat="server" Text='<%# Bind("cajasMartes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idMartes") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoMartes" runat="server" Text='<%# Bind("idProductoMartes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -384,7 +384,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosMiercoles" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMiercoles" runat="server" Text='<%# Bind("cajasMiercoles") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosMiercoles" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMiercoles" runat="server" Text='<%# Bind("cajasMiercoles") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idMiercoles") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoMiercoles" runat="server" Text='<%# Bind("idProductoMiercoles") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -406,7 +406,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosJueves" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasJueves" runat="server" Text='<%# Bind("cajasJueves") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosJueves" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasJueves" runat="server" Text='<%# Bind("cajasJueves") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idJueves") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoJueves" runat="server" Text='<%# Bind("idProductoJueves") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -428,7 +428,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosViernes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasViernes" runat="server" Text='<%# Bind("cajasViernes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosViernes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasViernes" runat="server" Text='<%# Bind("cajasViernes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idViernes") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoViernes" runat="server" Text='<%# Bind("idProductoViernes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -551,7 +551,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosLunes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasLunes" runat="server" Text='<%# Bind("cajasLunes") %>' Width="40px" Font-Size="12px" ToolTip='<%# Bind("lunesEditable") %>' Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosLunes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasLunes" runat="server" Text='<%# Bind("cajasLunes") %>' Width="40px" Font-Size="12px" ToolTip='<%# Bind("idLunes") %>' Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoLunes" runat="server" Text='<%# Bind("idProductoLunes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -573,7 +573,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosMartes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMartes" runat="server" Text='<%# Bind("cajasMartes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosMartes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMartes" runat="server" Text='<%# Bind("cajasMartes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idMartes") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoMartes" runat="server" Text='<%# Bind("idProductoMartes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -595,7 +595,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosMiercoles" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMiercoles" runat="server" Text='<%# Bind("cajasMiercoles") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosMiercoles" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMiercoles" runat="server" Text='<%# Bind("cajasMiercoles") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idMiercoles") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoMiercoles" runat="server" Text='<%# Bind("idProductoMiercoles") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -617,7 +617,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosJueves" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasJueves" runat="server" Text='<%# Bind("cajasJueves") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosJueves" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasJueves" runat="server" Text='<%# Bind("cajasJueves") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idJueves") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoJueves" runat="server" Text='<%# Bind("idProductoJueves") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -639,7 +639,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosViernes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasViernes" runat="server" Text='<%# Bind("cajasViernes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosViernes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasViernes" runat="server" Text='<%# Bind("cajasViernes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idViernes") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoViernes" runat="server" Text='<%# Bind("idProductoViernes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -762,7 +762,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosLunes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasLunes" runat="server" Text='<%# Bind("cajasLunes") %>' Width="40px" Font-Size="12px" ToolTip='<%# Bind("lunesEditable") %>' Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosLunes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasLunes" runat="server" Text='<%# Bind("cajasLunes") %>' Width="40px" Font-Size="12px" ToolTip='<%# Bind("idLunes") %>' Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoLunes" runat="server" Text='<%# Bind("idProductoLunes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -784,7 +784,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosMartes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMartes" runat="server" Text='<%# Bind("cajasMartes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosMartes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMartes" runat="server" Text='<%# Bind("cajasMartes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idMartes") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoMartes" runat="server" Text='<%# Bind("idProductoMartes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -806,7 +806,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosMiercoles" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMiercoles" runat="server" Text='<%# Bind("cajasMiercoles") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosMiercoles" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMiercoles" runat="server" Text='<%# Bind("cajasMiercoles") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idMiercoles") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoMiercoles" runat="server" Text='<%# Bind("idProductoMiercoles") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -828,7 +828,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosJueves" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasJueves" runat="server" Text='<%# Bind("cajasJueves") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosJueves" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasJueves" runat="server" Text='<%# Bind("cajasJueves") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idJueves") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoJueves" runat="server" Text='<%# Bind("idProductoJueves") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -850,7 +850,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosViernes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasViernes" runat="server" Text='<%# Bind("cajasViernes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosViernes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasViernes" runat="server" Text='<%# Bind("cajasViernes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idViernes") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoViernes" runat="server" Text='<%# Bind("idProductoViernes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -973,7 +973,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosLunes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasLunes" runat="server" Text='<%# Bind("cajasLunes") %>' Width="40px" Font-Size="12px" ToolTip='<%# Bind("lunesEditable") %>' Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosLunes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasLunes" runat="server" Text='<%# Bind("cajasLunes") %>' Width="40px" Font-Size="12px" ToolTip='<%# Bind("idLunes") %>' Enabled='<%# Eval("lunesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoLunes" runat="server" Text='<%# Bind("idProductoLunes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -995,7 +995,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosMartes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMartes" runat="server" Text='<%# Bind("cajasMartes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosMartes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMartes" runat="server" Text='<%# Bind("cajasMartes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("martesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idMartes") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoMartes" runat="server" Text='<%# Bind("idProductoMartes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -1017,7 +1017,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosMiercoles" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMiercoles" runat="server" Text='<%# Bind("cajasMiercoles") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosMiercoles" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasMiercoles" runat="server" Text='<%# Bind("cajasMiercoles") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("miercolesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idMiercoles") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoMiercoles" runat="server" Text='<%# Bind("idProductoMiercoles") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -1039,7 +1039,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosJueves" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasJueves" runat="server" Text='<%# Bind("cajasJueves") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosJueves" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasJueves" runat="server" Text='<%# Bind("cajasJueves") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("juevesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idJueves") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoJueves" runat="server" Text='<%# Bind("idProductoJueves") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>
@@ -1061,7 +1061,7 @@
                                                 </table>
                                             </HeaderTemplate>
                                             <ItemTemplate>
-                                                <asp:DropDownList ID="drpProductosViernes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasViernes" runat="server" Text='<%# Bind("cajasViernes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
+                                                <asp:DropDownList ID="drpProductosViernes" runat="server" Font-Size="12px" OnSelectedIndexChanged="drpProductos_SelectedIndexChanged" AutoPostBack="true" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ></asp:DropDownList><asp:TextBox ID="txtCajasViernes" runat="server" Text='<%# Bind("cajasViernes") %>' Width="40px" Font-Size="12px" Enabled='<%# Eval("viernesEditable").ToString() == "0" ? false : true %>' ToolTip='<%# Bind("idViernes") %>' style="text-align: right;" OnTextChanged="txtCajas_TextChanged" AutoPostBack="true" ></asp:TextBox>
                                                 <asp:Label ID="lblIdProductoViernes" runat="server" Text='<%# Bind("idProductoViernes") %>' Visible="false" ></asp:Label>
                                             </ItemTemplate>
                                             <FooterTemplate>

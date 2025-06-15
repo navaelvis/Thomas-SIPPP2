@@ -65,7 +65,12 @@ public partial class Operaciones_Poliestireno_Programas_de_produccion_ProgramaDi
             new DataColumn("martesEditable"),
             new DataColumn("miercolesEditable"),
             new DataColumn("juevesEditable"),
-            new DataColumn("viernesEditable")
+            new DataColumn("viernesEditable"),
+            new DataColumn("idLunes"),
+            new DataColumn("idMartes"),
+            new DataColumn("idMiercoles"),
+            new DataColumn("idJueves"),
+            new DataColumn("idViernes")
         });
 
         _maquinasEnPlanta = MetodosMaquina.ObtenerTodos(conZupla).Where(maq => maq.IdPlanta == 1).ToList();
@@ -232,7 +237,12 @@ public partial class Operaciones_Poliestireno_Programas_de_produccion_ProgramaDi
                 /* martesEditable */      _fechaMartes == "" ? 0 : 1,
                 /* miercolesEditable */   _fechaMiercoles == "" ? 0 : 1,
                 /* juevesEditable */      _fechaJueves == "" ? 0 : 1,
-                /* viernesEditable */     _fechaViernes == "" ? 0 : 1
+                /* viernesEditable */     _fechaViernes == "" ? 0 : 1,
+                /* idLunes */       _fechaLunes != "" && _programaPorMaquina.Any(pro => pro.Fecha == DateTime.Parse(_fechaLunes)) ? _programaPorMaquina.Where(pro => pro.Fecha == DateTime.Parse(_fechaLunes)).First().Id.ToString() : "0",
+                /* idMartes */      _fechaMartes != "" && _programaPorMaquina.Any(pro => pro.Fecha == DateTime.Parse(_fechaMartes)) ? _programaPorMaquina.Where(pro => pro.Fecha == DateTime.Parse(_fechaMartes)).First().Id.ToString() : "0",
+                /* idMiercoles */   _fechaMiercoles != "" && _programaPorMaquina.Any(pro => pro.Fecha == DateTime.Parse(_fechaMiercoles)) ? _programaPorMaquina.Where(pro => pro.Fecha == DateTime.Parse(_fechaMiercoles)).First().Id.ToString() : "0",
+                /* idJueves */      _fechaJueves != "" && _programaPorMaquina.Any(pro => pro.Fecha == DateTime.Parse(_fechaJueves)) ? _programaPorMaquina.Where(pro => pro.Fecha == DateTime.Parse(_fechaJueves)).First().Id.ToString() : "0",
+                /* idViernes */     _fechaViernes != "" && _programaPorMaquina.Any(pro => pro.Fecha == DateTime.Parse(_fechaViernes)) ? _programaPorMaquina.Where(pro => pro.Fecha == DateTime.Parse(_fechaViernes)).First().Id.ToString() : "0"
                 );
         }
         pGrvSemana.DataSource = dt;
@@ -483,7 +493,7 @@ public partial class Operaciones_Poliestireno_Programas_de_produccion_ProgramaDi
                         IdProducto = int.Parse(((DropDownList)_linea.Cells[j].Controls[1]).SelectedValue),
                         Fecha = DateTime.Parse(((Label)pGrvSemana.HeaderRow.Cells[j].Controls[1]).Text),
                         Cajas = int.Parse(((TextBox)_linea.Cells[j].Controls[2]).Text.Replace(".", "")),
-                        //Usuario = User.Identity.Name.Split('\\').ElementAt(1)
+                        Usuario = User.Identity.Name.Split('\\').ElementAt(1)
                     };
 
                     if (_programa.Id == 0)

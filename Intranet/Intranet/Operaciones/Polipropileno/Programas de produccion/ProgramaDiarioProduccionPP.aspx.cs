@@ -467,7 +467,7 @@ public partial class Operaciones_Poliestireno_Programas_de_produccion_ProgramaDi
         }
 
         //// borra lo programado y vuelve a guardar los datos
-        MetodosProgramaProduccionDiaria.BorrarPorMesPlanta(drpMes.SelectedIndex + 1, int.Parse(txtAno.Text), 1, conZupla);
+        //MetodosProgramaProduccionDiaria.BorrarPorMesPlanta(drpMes.SelectedIndex + 1, int.Parse(txtAno.Text), 1, conZupla);
 
         ProcesarTabla(grvSemana1);
         ProcesarTabla(grvSemana2);
