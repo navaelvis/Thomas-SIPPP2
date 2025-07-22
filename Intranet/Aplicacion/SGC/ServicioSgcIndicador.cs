@@ -195,9 +195,17 @@ namespace Aplicacion.SGC
         public static IEnumerable<sgcIndicador> FiltraIndicadoresSegunSuFrecuencia(List<sgcIndicador> pIndicadores, List<sgcIndicadorParametro> pIndicadoresParametros,
             string[] pFrecuenciasIncluidas, DateTime pPeriodo)
         {
-            IEnumerable<int> idIndicadoresParametrosFiltrados = pIndicadoresParametros
-                .Where(indPar => pFrecuenciasIncluidas.Contains(indPar.FrecuenciaDeMedicion) || indPar.InicioDePeriodo == pPeriodo.Month)
-                .Select(indPar => indPar.IdIndicador).Distinct();
+            IEnumerable<int> idIndicadoresParametrosFiltrados = pIndicadoresParametros.GroupBy(i => i.IdIndicador)
+                                                                                      .Select(i => new sgcIndicadorParametro
+                                                                                      {
+                                                                                          IdIndicador = i.First().IdIndicador,
+                                                                                          FrecuenciaDeMedicion = i.First().FrecuenciaDeMedicion,
+                                                                                          InicioDePeriodo = i.First().InicioDePeriodo,
+                                                                                      })
+                .Where(indPar => pFrecuenciasIncluidas.Contains(indPar.FrecuenciaDeMedicion) ||
+                                 indPar.InicioDePeriodo == pPeriodo.Month)
+                .Select(indPar => indPar.IdIndicador)
+                .Distinct();
             return pIndicadores.Where(ind => idIndicadoresParametrosFiltrados.Contains(ind.Id));
         }
 
