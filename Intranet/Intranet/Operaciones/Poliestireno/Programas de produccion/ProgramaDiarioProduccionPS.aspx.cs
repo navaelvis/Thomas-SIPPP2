@@ -493,11 +493,20 @@ public partial class Operaciones_Poliestireno_Programas_de_produccion_ProgramaDi
                         IdProducto = int.Parse(((DropDownList)_linea.Cells[j].Controls[1]).SelectedValue),
                         Fecha = DateTime.Parse(((Label)pGrvSemana.HeaderRow.Cells[j].Controls[1]).Text),
                         Cajas = int.Parse(((TextBox)_linea.Cells[j].Controls[2]).Text.Replace(".", "")),
-                        Usuario = User.Identity.Name.Split('\\').ElementAt(1)
+                        Usuario = "enava"// User.Identity.Name.Split('\\').ElementAt(1)
                     };
 
                     if (_programa.Id == 0)
                     {
+                        var _programaTemp = MetodosProgramaProduccionDiaria.BuscarPorMesAnoPlanta(_programa.Fecha.Month, _programa.Fecha.Year, _programa.IdPlanta)
+                                                                           .Where(p => p.Fecha == _programa.Fecha &&
+                                                                                       p.IdMaquina == _programa.IdMaquina &&
+                                                                                       p.IdProducto == _programa.IdProducto)
+                                                                           .FirstOrDefault();
+
+                        if (_programaTemp != null)
+                            MetodosProgramaProduccionDiaria.Borrar(_programaTemp.Id, conZupla);
+
                         if (MetodosProgramaProduccionDiaria.Insertar(_programa, conZupla))
                         {
                             lblInfo.Text = "Registro ingresado con éxito.";
