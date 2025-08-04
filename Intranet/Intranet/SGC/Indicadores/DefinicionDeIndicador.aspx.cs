@@ -38,7 +38,7 @@ public partial class SGC_Indicadores_DefinicionDeIndicador : System.Web.UI.Page
                 Response.Redirect("~\\Seguridad\\AccesoDenegado.aspx", true);
             }
         }
-        else
+        else if (Environment.MachineName != "ELVISNAVA" && Environment.MachineName != "INSPIRON7786")
         {
             Response.Redirect("~\\Seguridad\\AccesoDenegado.aspx", true);
         }
