@@ -6,6 +6,7 @@ using Dominio.SGC;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -127,6 +128,7 @@ public partial class SGC_Indicadores_DefinicionDeIndicador : System.Web.UI.Page
     private void MarcarLineaComoSeleccionada(string pId)
     {
         lblId.Text = pId;
+        lblInfo.Text = string.Empty;
         foreach (GridViewRow fila in grvIndicadores.Rows)
         {
             if (((LinkButton)fila.Cells[0].Controls[1]).ToolTip == pId)
@@ -264,24 +266,31 @@ public partial class SGC_Indicadores_DefinicionDeIndicador : System.Web.UI.Page
             foreach (GridViewRow _linea in grvParametros.Rows)
             {
                 if (_linea.RowType == DataControlRowType.Header ||
-                    ((Label)_linea.Cells[0].Controls[1]).ToolTip != "")
+                    ((Label)_linea.Cells[0].Controls[1]).Text == "")
                     continue;
 
                 sgcIndicadorParametro _parametro = new sgcIndicadorParametro();
                 _parametro.IdIndicador = _indicador.Id;
-                _parametro.FechaDeVigencia = new DateTime(int.Parse(((Label)_linea.Cells[0].Controls[1]).Text.Substring(6, 4)), int.Parse(((Label)_linea.Cells[0].Controls[1]).Text.Substring(3, 2)), 1);
+                _parametro.FechaDeVigencia = DateTime.Parse(((Label)_linea.Cells[0].Controls[1]).Text);
                 _parametro.Formula = Utilidades.TraducirHTML(_linea.Cells[1].Text);
                 _parametro.ValorDeControl = Utilidades.TraducirHTML(_linea.Cells[2].Text);
                 _parametro.FrecuenciaDeMedicion = _linea.Cells[3].Text;
                 _parametro.InicioDePeriodo = ((DropDownList)_linea.Cells[4].Controls[1]).SelectedValue != "0" ? int.Parse(((DropDownList)_linea.Cells[4].Controls[1]).SelectedValue) : (int?)null;
 
-                MetodosIndicadorParametro.Insertar(_parametro, conZupla);
+                if (((Label)_linea.Cells[0].Controls[1]).ToolTip == "")
+                    MetodosIndicadorParametro.Insertar(_parametro, conZupla);
+                else
+                {
+                    _parametro.Id = int.Parse(((Label)_linea.Cells[0].Controls[1]).ToolTip);
+                    MetodosIndicadorParametro.Actualizar(_parametro, conZupla);
+                }
             }
 
             foreach (GridViewRow _linea in grvIndiceGlobal.Rows)
             {
                 if (_linea.RowType == DataControlRowType.Header ||
-                    ((LinkButton)_linea.Cells[0].Controls[1]).ToolTip != "")
+                    ((LinkButton)_linea.Cells[0].Controls[1]).ToolTip != "" ||
+                    string.IsNullOrWhiteSpace(((LinkButton)_linea.Cells[0].Controls[1]).Text))
                     continue;
 
                 sgcIndiceGlobal _indice = new sgcIndiceGlobal();
