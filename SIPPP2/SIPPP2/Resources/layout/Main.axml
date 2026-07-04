@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+    <ImageView
+        android:src="@drawable/logozupla"
+        android:contentDescription="@string/logo_zupla"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="#ff0092ab" />
+    <FrameLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="@color/colorDeFondo">
+        <Button
+            android:background="@drawable/boton_de_rol_con_transparencia_y_esquinas_redondeadas"
+            android:layout_width="450dp"
+            android:layout_height="450dp"
+            android:layout_marginLeft="140dp"
+            android:layout_marginTop="150dp"
+            android:textAllCaps="false"
+            android:text="@string/operador_de_linea"
+            android:id="@+id/btnOperadorDeLineaDePP2"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#FFDCDCDC" />
+        <Button
+            android:background="@drawable/boton_de_rol_con_transparencia_y_esquinas_redondeadas"
+            android:layout_width="450dp"
+            android:layout_height="450dp"
+            android:layout_marginLeft="690dp"
+            android:layout_marginTop="150dp"
+            android:textAllCaps="false"
+            android:text="@string/ingeniero_de_operaciones"
+            android:id="@+id/btnIngenieroDeOperacionesDePP2"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#FFDCDCDC" />
+    </FrameLayout>
+</RelativeLayout>

@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{8CE2D4A1-0637-4786-8695-BE88EAC6AC87}</ProjectGuid>
+    <ProjectTypeGuids>{EFBA0AD7-5A72-4C68-AF49-83D382785DCF};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Transversal</RootNamespace>
+    <AssemblyName>Transversal</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <AndroidResgenFile>Resources\Resource.Designer.cs</AndroidResgenFile>
+    <GenerateSerializationAssemblies>Off</GenerateSerializationAssemblies>
+    <TargetFrameworkVersion>v8.1</TargetFrameworkVersion>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Mono.Android" />
+    <Reference Include="mscorlib" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DTOs\DTOPesoPromDiario.cs" />
+    <Compile Include="DTOs\Inventario\DTOArticuloCantidad.cs" />
+    <Compile Include="DTOs\Inventario\DTOArticuloExistencia.cs" />
+    <Compile Include="DTOs\Inventario\DTOBobinaExistencia.cs" />
+    <Compile Include="DTOs\Inventario\DTOMateriaPrimaRequisicionDetalle.cs" />
+    <Compile Include="DTOs\Inventario\DTOProductoCartonBolsa.cs" />
+    <Compile Include="DTOs\Inventario\DTOTipoMateriaPrimaExistencia.cs" />
+    <Compile Include="DTOs\Inventario\DTOTrasladoMateriaPrimaDetalle.cs" />
+    <Compile Include="DTOs\Inventario\DTOUbicacion.cs" />
+    <Compile Include="DTOs\Operaciones\DTOAusencia.cs" />
+    <Compile Include="DTOs\Operaciones\DTOCausaParada.cs" />
+    <Compile Include="DTOs\Operaciones\DTOCodigoDeBolsa.cs" />
+    <Compile Include="DTOs\Operaciones\DTOCodigoDeCarton.cs" />
+    <Compile Include="DTOs\Operaciones\DTOGrupoCausaParada.cs" />
+    <Compile Include="DTOs\Operaciones\DTOLaminadora.cs" />
+    <Compile Include="DTOs\Operaciones\DTOMaquina.cs" />
+    <Compile Include="DTOs\Operaciones\DTOMaquinaProducto.cs" />
+    <Compile Include="DTOs\Operaciones\DTOProducto.cs" />
+    <Compile Include="DTOs\Operaciones\DTOSubGrupoCausaParada.cs" />
+    <Compile Include="DTOs\Operaciones\DTOTipoDeMateriaPrima.cs" />
+    <Compile Include="DTOs\Operaciones\DTOTiposDeAusencias.cs" />
+    <Compile Include="DTOs\Operaciones\DTOTurno.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Empacado\DTOCajasProducidasDeEmpacadorDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Empacado\DTOCajasSelladasDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Empacado\DTOConteoDeVaososPorEstucheDeEmpacadorDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Laminacion\DTOBobinaDeLaminacionDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Laminacion\DTOLotesColoranteYPSDeLaminacionDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Laminacion\DTOParametroDeLaminadora.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Laminacion\DTOSacosEstibasDeLaminacion.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Laminacion\DTOTemperaturasDeLaminadora.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Termoformado\DTOBobinaNoConformeDeMaquinaDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Termoformado\DTOBobinaUtilizadaDeMaquinaDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Termoformado\DTOControlDeJ600DeMaquinaDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Termoformado\DTOHoraDeArranqueSacosDeJ600YParametrosDeMaquinaDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Poliestireno\Termoformado\DTOParadaDeMaquinaDePS.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno2\Termoformado\DTOHoraDeArranqueParametrosDeOperadorDeLineaDePP2.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Empacado\DTOCajasProducidasDeEmpacadorDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Laminacion\DTOBobinaDeLaminacionDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Laminacion\DTOLotesDeMateriaPrimaDeLaminacionDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Laminacion\DTOMolidoVirgenYTipoDeMateriaPrimaDeLaminacionDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Laminacion\DTOParametrosDeLaminacionDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOBobinaNoConformeDeMaquinaDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOBobinaUtilizadaDeMaquinaDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOControlDePesoDeMaquinaDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOControlDePesoDeSupervisorDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOHoraDeArranqueParametrosDeMaquinaDePP.cs" />
+    <Compile Include="DTOs\Operaciones\Polipropileno\Termoformado\DTOParadaDeMaquinaDePP.cs" />
+    <Compile Include="DTOs\RRHH\DTOTrabajador.cs" />
+    <Compile Include="Utilidades.cs" />
+    <Compile Include="WebService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\Values\Strings.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DTOs\Operaciones\Polipropileno2\Empacado\" />
+    <Folder Include="DTOs\Operaciones\Polipropileno2\Laminacion\" />
+    <Folder Include="Properties\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

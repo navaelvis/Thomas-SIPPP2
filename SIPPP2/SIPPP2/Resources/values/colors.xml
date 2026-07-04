@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorDeFondoBlanco">#ffffffff</color>
+    <color name="colorDeFondo">#9933b5e5</color>
+    <color name="transparenciaDeBotones">#bb1582aa</color>
+    <color name="colorDeBarraDeOpcionesYEncabezado">#ff007095</color>
+    <color name="colorDeFondoDeCamposEditables">#ffffffff</color>
+    <color name="colorDeTextosDelCuerpo">#2b2b2b</color>
+    <color name="colorDeFondoDeBotonValidarDatosDeProduccion">#ff00b321</color>
+    <color name="colorDeTextoParaError">#ffed1e1b</color>
+    <color name="colorDeTextoParaInformacion">#ffff8c39</color>
+    <color name="colorDeTextoParaStandBy">#ff02b90e</color>
+    <color name="colorDiferenciadorDeColumna">#bfbfbf</color>
+    <color name="colorTransparente">#00000000</color>
+</resources>

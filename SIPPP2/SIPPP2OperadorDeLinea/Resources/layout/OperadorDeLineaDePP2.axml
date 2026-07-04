@@ -1,0 +1,1354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:background="#ffffffff">
+    <ImageView
+        android:src="@drawable/logozupla"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:contentDescription="@string/logo_zupla" />
+    <LinearLayout
+        android:orientation="vertical"
+        android:background="@color/colorDeFondo"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content">
+    <!--Encabezad-->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:background="@color/colorDeBarraDeOpcionesYEncabezado"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:textSize="22sp"
+                android:text="@string/inicio" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:textSize="22sp"
+                android:text="@string/separador" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:textSize="22sp"
+                android:text="@string/pp2" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:textSize="22sp"
+                android:text="@string/separador" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:textSize="22sp"
+                android:text="@string/operador_de_linea" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:textSize="22sp"
+                android:text="@string/separador" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <Button
+                android:id="@+id/btnSalirDeOperadorDeLineaDePP2"
+                android:text="@string/salir"
+                android:textSize="22sp"
+                android:background="@drawable/boton_salir"
+                android:layout_width="70dp"
+                android:layout_height="30dp" />
+        </LinearLayout>
+    <!--Parámetros de fecha-->
+        <LinearLayout
+            android:background="@color/colorDeBarraDeOpcionesYEncabezado"
+            android:orientation="horizontal"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:layout_marginLeft="10dp"
+                android:text="@string/fecha_dos_puntos"
+                android:textSize="22sp"
+                android:textColor="@color/colorDeTextosDelCuerpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+            <EditText
+                android:id="@+id/txtFechaDeOperadorDeLineaDePP2"
+                android:background="@color/colorDeFondoDeCamposEditables"
+                android:textColor="@color/colorDeTextosDelCuerpo"
+                android:textSize="22sp"
+                android:editable="false"
+                android:layout_width="120dp"
+                android:layout_height="65dp" />
+            <TextView
+                android:layout_marginLeft="20dp"
+                android:text="@string/turno_dos_puntos"
+                android:textSize="22sp"
+                android:textColor="@color/colorDeTextosDelCuerpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+            <Spinner
+                android:id="@+id/drpTurnosDeOperadorDeLineaDePP2"
+                android:background="@drawable/drp_cell_shape"
+                android:layout_width="100dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_marginLeft="20dp"
+                android:text="@string/linea_dos_puntos"
+                android:textSize="22sp"
+                android:textColor="@color/colorDeTextosDelCuerpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+            <Spinner
+                android:id="@+id/drpLineasDeOperadorDeLineaDePP2"
+                android:background="@drawable/drp_cell_shape"
+                android:layout_width="100dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_marginLeft="20dp"
+                android:text="@string/operador_dos_puntos"
+                android:textSize="22sp"
+                android:textColor="@color/colorDeTextosDelCuerpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+            <Spinner
+                android:id="@+id/drpOperadorDeOperadorDeLineaDePP2"
+                android:layout_width="200dp"
+                android:layout_height="wrap_content" />
+            <Button
+                android:id="@+id/btnConsultarOperadorDeLineaDePP2"
+                android:text="@string/consultar"
+                android:background="@drawable/boton_salir"
+                android:layout_marginLeft="20dp"
+                android:layout_width="wrap_content"
+                android:layout_height="65dp"
+                android:textSize="25sp" />
+        </LinearLayout>
+    <!--Cuerpo del módulo-->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="fill_parent"
+            android:layout_height="650dp">
+            <ListView
+                android:id="@+id/lstOpcionesDeOperadorDeLineaDePP2"
+                android:layout_width="200dp"
+                android:layout_height="fill_parent"
+                android:layout_gravity="left"
+                android:background="@color/colorDeBarraDeOpcionesYEncabezado"
+                android:choiceMode="singleChoice"
+                android:divider="#005875"
+                android:dividerHeight="2dp" />
+			<FrameLayout
+                android:id="@+id/fraMateriaPrimaDeOperadorDeLineaDePP2"
+                android:layout_marginLeft="50dp"
+                android:layout_marginTop="50dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableLayout
+                            android:id="@+id/tblMateriaPrimaDeOperadorDeLineaDePP2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                            <TableRow>
+                                <LinearLayout
+                                    android:orientation="horizontal"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content">
+                                    <TextView
+                                        android:layout_gravity="center_vertical"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:text="@string/tipo_grado_materia_prima"
+                                        android:textSize="20sp"
+                                        android:layout_width="250dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:layout_gravity="center_vertical"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:text="@string/numero_de_lote"
+                                        android:textSize="20sp"
+                                        android:layout_width="150dp"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                            </TableRow>
+                        </TableLayout>
+                        <Button
+                            android:id="@+id/btnAgregarMateriaPrimaDeOperadorDeLineaDePP2"
+                            android:text="@string/agregar"
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_marginTop="10dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:layout_gravity="center_vertical"
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:text="@string/total_kg_molidos_procesados"
+                            android:textSize="20sp"
+                            android:layout_width="320dp"
+                            android:layout_height="wrap_content" />
+                        <EditText
+                            android:layout_gravity="center_vertical"
+                            android:id="@+id/txtTotalKgMolidosProcesadosDeOperadorDeLineaDePP2"
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:background="@color/colorDeFondoDeCamposEditables"
+                            android:inputType="numberDecimal"
+                            android:textSize="20sp"
+                            android:layout_width="150dp"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:layout_gravity="center_vertical"
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:text="@string/total_kg_virgen_f409_procesados"
+                            android:textSize="20sp"
+                            android:layout_width="320dp"
+                            android:layout_height="wrap_content" />
+                        <EditText
+                            android:layout_gravity="center_vertical"
+                            android:id="@+id/txtTotalKgVirgenF409ProcesadosDeOperadorDeLineaDePP2"
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:background="@color/colorDeFondoDeCamposEditables"
+                            android:inputType="numberDecimal"
+                            android:textSize="20sp"
+                            android:layout_width="150dp"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:layout_gravity="center_vertical"
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:text="@string/total_kg_virgen_f407_procesados"
+                            android:textSize="20sp"
+                            android:layout_width="320dp"
+                            android:layout_height="wrap_content" />
+                        <EditText
+                            android:layout_gravity="center_vertical"
+                            android:id="@+id/txtTotalKgVirgenF407ProcesadosDeOperadorDeLineaDePP2"
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:background="@color/colorDeFondoDeCamposEditables"
+                            android:inputType="numberDecimal"
+                            android:textSize="20sp"
+                            android:layout_width="150dp"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+					<LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:layout_gravity="center_vertical"
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:text="@string/total_kg_colorante_procesados"
+                            android:textSize="20sp"
+                            android:layout_width="320dp"
+                            android:layout_height="wrap_content" />
+                        <EditText
+                            android:layout_gravity="center_vertical"
+                            android:id="@+id/txtTotalKgColoranteProcesadosDeOperadorDeLineaDePP2"
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:background="@color/colorDeFondoDeCamposEditables"
+                            android:inputType="numberDecimal"
+                            android:textSize="20sp"
+                            android:layout_width="150dp"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:layout_gravity="center_vertical"
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:text="@string/total_kg_procesados"
+                            android:textSize="20sp"
+                            android:layout_width="320dp"
+                            android:layout_height="wrap_content" />
+                        <EditText
+                            android:layout_gravity="center_vertical"
+                            android:id="@+id/txtTotalKgProcesadosDeOperadorDeLineaDePP2"
+                            android:background="@color/colorDeFondoDeCamposEditables"
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:inputType="numberDecimal"
+                            android:textSize="20sp"
+                            android:layout_width="150dp"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+            <HorizontalScrollView
+                android:minWidth="25px"
+                android:minHeight="25px"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/hov">
+                <FrameLayout
+                    android:id="@+id/fraParametrosDeExtrusionDeOperadorDeLineaDePP2"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginTop="50dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TableLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/tblProporcionDeMateriaPrimaDeExtrusionDeOperadorDeLineaDePP2">
+                        <TableRow>
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/proporcion_m_409_y_407"
+                                android:textSize="20sp"
+                                android:layout_width="180dp"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/velocidad_de_motor_principal"
+                                android:textSize="20sp"
+                                android:layout_width="180dp"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/velocidad_de_bomba_de_engranages"
+                                android:textSize="20sp"
+                                android:layout_width="180dp"
+                                android:layout_height="wrap_content" />
+                        </TableRow>
+                        <TableRow>
+                            <EditText
+                                android:id="@+id/txtProporcionDeOperadorDeLineaDePP2"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="180dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtVelocidadDeMotorPrincipalDeOperadorDeLineaDePP2"
+                                android:inputType="numberDecimal"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="180dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtVelocidadDeBombaDeEngranagesDeOperadorDeLineaDePP2"
+                                android:inputType="numberDecimal"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="180dp"
+                                android:layout_height="wrap_content" />
+                        </TableRow>
+                    </TableLayout>
+                    <TableLayout
+                        android:layout_marginTop="150dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/tblProporcionDeMateriaPrimaDeExtrusionDeOperadorDeLineaDePP2">
+                        <TableRow>
+                            <LinearLayout
+                                android:orientation="horizontal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content">
+                                <TextView
+                                    android:layout_gravity="center_vertical"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:text="@string/perfil_de_temperatura_dos_puntos"
+                                    android:textSize="20sp"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </TableRow>
+                        <TableRow>
+                            <LinearLayout
+                                android:orientation="horizontal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content">
+                                <LinearLayout
+                                    android:orientation="vertical"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content">
+                                    <TextView
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:text="@string/entrada_0_1"
+                                        android:textSize="20sp"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+                                    <EditText
+                                        android:id="@+id/txtEntrada_0_1DeOperadorDeLineaDePP2"
+                                        android:inputType="numberDecimal"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:background="@drawable/cell_shape"
+                                        android:layout_width="100dp"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                                <LinearLayout
+                                    android:orientation="vertical"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content">
+                                    <TextView
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:text="@string/tornillo_1_x"
+                                        android:textSize="20sp"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+                                    <EditText
+                                        android:id="@+id/txtTornillo_1_xDeOperadorDeLineaDePP2"
+                                        android:inputType="numberDecimal"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:background="@drawable/cell_shape"
+                                        android:layout_width="100dp"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                                <LinearLayout
+                                    android:orientation="vertical"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content">
+                                    <TextView
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:text="@string/filtro_2_x"
+                                        android:textSize="20sp"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+                                    <EditText
+                                        android:id="@+id/txtFiltro_2_xDeOperadorDeLineaDePP2"
+                                        android:inputType="numberDecimal"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:background="@drawable/cell_shape"
+                                        android:layout_width="100dp"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                                <LinearLayout
+                                    android:orientation="vertical"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content">
+                                    <TextView
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:text="@string/bomba_3_x"
+                                        android:textSize="20sp"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+                                    <EditText
+                                        android:id="@+id/txtBomba_3_xDeOperadorDeLineaDePP2"
+                                        android:inputType="numberDecimal"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:background="@drawable/cell_shape"
+                                        android:layout_width="100dp"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                                <LinearLayout
+                                    android:orientation="vertical"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content">
+                                    <TextView
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:text="@string/cabezal_4_x"
+                                        android:textSize="20sp"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+                                    <EditText
+                                        android:id="@+id/txtCabezal_4_xDeOperadorDeLineaDePP2"
+                                        android:inputType="numberDecimal"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:background="@drawable/cell_shape"
+                                        android:layout_width="100dp"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </TableRow>
+                    </TableLayout>
+                    <TableLayout
+                        android:layout_marginTop="250dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <Space
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/rodillo1"
+                                android:textSize="20sp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/rodillo2"
+                                android:textSize="20sp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/rodillo3"
+                                android:textSize="20sp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/rodillo_de_arrastre"
+                                android:textSize="20sp"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                        </TableRow>
+                        <TableRow>
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/temperatura"
+                                android:textSize="20sp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtTemperaturaDeRodillo1DeOperadorDeLineaDePP2"
+                                android:inputType="numberDecimal"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtTemperaturaDeRodillo2DeOperadorDeLineaDePP2"
+                                android:inputType="numberDecimal"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtTemperaturaDeRodillo3DeOperadorDeLineaDePP2"
+                                android:inputType="numberDecimal"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:minWidth="30px"
+                                android:minHeight="30px"
+                                xmlns="http://schemas.android.com/apk/res/android"
+                                android:id="@+id/textView9" />
+                        </TableRow>
+                        <TableRow>
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/velocidad"
+                                android:textSize="20sp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtVelocidadDeRodillo1DeOperadorDeLineaDePP2"
+                                android:inputType="numberDecimal"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtVelocidadDeRodillo2DeOperadorDeLineaDePP2"
+                                android:inputType="numberDecimal"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtVelocidadDeRodillo3DeOperadorDeLineaDePP2"
+                                android:inputType="numberDecimal"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtVelocidadDeRodilloDeArrastreDeOperadorDeLineaDePP2"
+                                android:inputType="numberDecimal"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                        </TableRow>
+                    </TableLayout>
+                    <TableLayout
+                        android:layout_marginTop="410dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/espaciamiento_mm"
+                                android:textSize="20sp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </TableRow>
+                    </TableLayout>
+                    <TableLayout
+                        android:layout_marginTop="440dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <LinearLayout
+                                orientation="horizontal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content">
+                                <Space
+                                    android:layout_width="50dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:text="@string/rodillo1_2"
+                                    android:textSize="20sp"
+                                    android:layout_width="200dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:text="@string/rodillo2_3"
+                                    android:textSize="20sp"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </TableRow>
+                        <TableRow>
+                            <LinearLayout
+                                orientation="horizontal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content">
+                                <Space
+                                    android:layout_width="30dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:text="@string/rodillo1_2Izq"
+                                    android:textSize="20sp"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:text="@string/rodillo1_2Der"
+                                    android:textSize="20sp"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:text="@string/rodillo2_3Izq"
+                                    android:textSize="20sp"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:text="@string/rodillo2_3Izq"
+                                    android:textSize="20sp"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </TableRow>
+                        <TableRow>
+                            <LinearLayout
+                                orientation="horizontal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content">
+                                <Space
+                                    android:layout_width="1dp"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtEspaciamientoDeRodillo12IzqDeOperadorDeLineaDePP2"
+                                    android:inputType="numberDecimal"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtEspaciamientoDeRodillo12DerDeOperadorDeLineaDePP2"
+                                    android:inputType="numberDecimal"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtEspaciamientoDeRodillo23IzqDeOperadorDeLineaDePP2"
+                                    android:inputType="numberDecimal"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtEspaciamientoDeRodillo23DerDeOperadorDeLineaDePP2"
+                                    android:inputType="numberDecimal"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </TableRow>
+                    </TableLayout>
+                    <TableLayout
+                        android:layout_marginTop="0dp"
+                        android:layout_marginLeft="570dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/hora"
+                                android:textSize="20sp"
+                                android:layout_width="90dp"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_horizontal" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/mediciones_de_espesor"
+                                android:textSize="20sp"
+                                android:layout_width="180dp"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_horizontal" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/espesor_promedio"
+                                android:textSize="20sp"
+                                android:layout_width="90dp"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_horizontal" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/ancho_cm"
+                                android:textSize="20sp"
+                                android:layout_width="90dp"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_horizontal" />
+                        </TableRow>
+                    </TableLayout>
+                    <TableLayout
+                        android:id="@+id/tblMuestrasDeEspesorDeOperadorDeLineaDePP2"
+                        android:layout_marginTop="60dp"
+                        android:layout_marginLeft="570dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <Button
+                                android:id="@+id/btnAgregarMuestraDeEspesorDeOperadorDeLineaDePP2"
+                                android:text="@string/agregar"
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content" />
+                        </TableRow>
+                    </TableLayout>
+                </FrameLayout>
+            </HorizontalScrollView>
+            <FrameLayout
+                android:id="@+id/fraHoraDeArranqueDeOperadorDeLineaDePP2"
+                android:layout_marginLeft="50dp"
+                android:layout_marginTop="50dp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+                <TextView
+                    android:text="@string/hora_de_arranque"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="20sp"
+                    android:id="@+id/textView4" />
+                <EditText
+                    android:id="@+id/txtHoraDeArranqueDeOperadotDeLineaDePP2"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:background="@color/colorDeFondoDeCamposEditables"
+                    android:layout_marginLeft="200dp"
+                    android:editable="false"
+                    android:layout_width="80dp"
+                    android:layout_height="65dp"
+                    android:textSize="22sp" />
+                <TextView
+                    android:text="@string/producto_dos_puntos"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:textSize="20sp"
+                    android:id="@+id/textView4"
+                    android:layout_marginTop="100dp" />
+                <Spinner
+                    android:layout_width="200dp"
+                    android:layout_height="40dp"
+                    android:id="@+id/drpProductoDeOperadorDeLineaDePP2"
+                    android:layout_marginTop="100dp"
+                    android:layout_marginLeft="200dp"
+                    android:background="@drawable/drp_cell_shape" />
+                <TextView
+                    android:text="@string/ayudantes_de_linea"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:layout_marginTop="200dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="20sp"
+                    android:id="@+id/textView8" />
+                <Spinner
+                    android:layout_width="400dp"
+                    android:layout_height="40dp"
+                    android:id="@+id/drpAyudanteDeLineaDeOperadorDeLineaDePP2"
+                    android:layout_marginTop="200dp"
+                    android:layout_marginLeft="200dp"
+                    android:background="@drawable/drp_cell_shape" />
+                <LinearLayout
+                    android:id="@+id/llAyudanteDeLineaDeOperadorDeLineaDePP2"
+                    android:orientation="vertical"
+                    android:background="@color/colorDeFondoDeCamposEditables"
+                    android:layout_marginTop="240dp"
+                    android:layout_marginLeft="200dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+              <TextView
+                  android:text="@string/observacion_dos_puntos"
+                  android:textColor="@color/colorDeTextosDelCuerpo"
+                  android:layout_marginTop="340dp"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:textSize="20sp"
+                  android:id="@+id/textView4" />
+              <EditText
+                    android:id="@+id/txtObservacionDeOperadotDeLineaDePP2"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:background="@color/colorDeFondoDeCamposEditables"
+                    android:layout_marginTop="340dp"
+                    android:layout_marginLeft="200dp"
+                    android:layout_width="400dp"
+                    android:layout_height="150dp"
+                    android:inputType="textMultiLine"
+                    android:textSize="22sp" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/fraParadasDeOperadorDeLineaDePP2"
+                android:layout_marginLeft="50dp"
+                android:layout_marginTop="50dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:text="@string/paradas_de_maquina"
+                        android:textColor="@color/colorDeTextosDelCuerpo"
+                        android:textSize="20sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableLayout
+                            android:id="@+id/tblParadasDeOperadorDeLineaDePP2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                            <TableRow>
+                                <LinearLayout
+                                    android:orientation="horizontal"
+                                    android:layout_height="wrap_content"
+                                    android:layout_width="wrap_content">
+                                    <TextView
+                                        android:text="@string/hora_de_parada"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="100dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/tiempo_de_parada"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="100dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/grupos_de_causas_de_parada"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="350dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/causas_de_parada"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="350dp"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                            </TableRow>
+                        </TableLayout>
+                        <Button
+                            android:id="@+id/btnAgregarParadaDeOperadorDeLineaDePP2"
+                            android:text="@string/agregar"
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content" />
+                    </LinearLayout>
+                    <Space
+                        android:layout_width="100dp"
+                        android:layout_height="20dp" />
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:text="@string/tiempo_total_de_parada"
+                            android:textSize="30sp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                        <TextView
+                            android:id="@+id/txtTiempoTotalDeParadaDeOperadorDeLineaDePP2"
+                            android:inputType="numberDecimal"
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:textSize="40sp"
+                            android:layout_marginLeft="100dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <Spinner
+                        android:id="@+id/drpGruposDeCausasDeParadaDeOperadorDeLineaDePP2"
+                        android:visibility="invisible"
+                        android:layout_width="300dp"
+                        android:layout_height="wrap_content" />
+                    <Spinner
+                        android:id="@+id/drpCausasDeParadaDeOperadorDeLineaDePP2"
+                        android:visibility="invisible"
+                        android:layout_marginTop="50dp"
+                        android:layout_width="350dp"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/fraParametrosDeEmpacadoDeOperadorDeLineaDePP2"
+                android:layout_marginLeft="50dp"
+                android:layout_marginTop="50dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:layout_gravity="center_vertical"
+                        android:textColor="@color/colorDeTextosDelCuerpo"
+                        android:text="@string/temperatura"
+                        android:textSize="20sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                    <TableLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/sold_transversal"
+                                android:textSize="20sp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtSoldTransversal"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:textSize="20sp"
+                                android:inputType="numberDecimal"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                        </TableRow>
+                        <TableRow>
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:text="@string/sold_lateral"
+                                android:textSize="20sp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtSoldLateral"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:textSize="20sp"
+                                android:inputType="numberDecimal"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                        </TableRow>
+                    </TableLayout>
+                </LinearLayout>
+                <TextView
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:text="@string/velocidad_sin_rpm"
+                    android:layout_marginTop="100dp"
+                    android:textSize="20sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+                <EditText
+                    android:id="@+id/txtVelocidadDeEmpacadoraDeOperadorDeLineaDePP2"
+                    android:textSize="20sp"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:inputType="numberDecimal"
+                    android:background="@drawable/cell_shape"
+                    android:layout_marginTop="100dp"
+                    android:layout_marginLeft="100dp"
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/fraParametrosDeTermoformadoDeOperadorDeLineaDePP2"
+                android:layout_marginLeft="50dp"
+                android:layout_marginTop="50dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TableLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:textSize="20sp"
+                                android:text="@string/ciclos_de_produccion"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:textSize="20sp"
+                                android:text="@string/tiempo_de_produccion"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:textSize="20sp"
+                                android:text="@string/cantidad_de_vasos"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:textSize="20sp"
+                                android:text="@string/velocidad_ciclos_minutos"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </TableRow>
+                        <TableRow>
+                            <EditText
+                                android:id="@+id/txtCiclosDeProduccionDeOperadorDeLineaDePP2"
+                                android:textSize="20sp"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:inputType="numberDecimal"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtTiempoDeProduccionDeOperadorDeLineaDePP2"
+                                android:textSize="20sp"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:inputType="numberDecimal"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtCantidadDeVasosDeOperadorDeLineaDePP2"
+                                android:textSize="20sp"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:inputType="numberDecimal"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtVelocidadCiclosMinutosDeOperadorDeLineaDePP2"
+                                android:textSize="20sp"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:inputType="numberDecimal"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                        </TableRow>
+                    </TableLayout>
+                    <Space
+                        android:layout_width="wrap_content"
+                        android:layout_height="50dp" />
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/presion_bar"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:minWidth="30px"
+                                    android:minHeight="30px"
+                                    xmlns="http://schemas.android.com/apk/res/android"
+                                    android:id="@+id/textView10" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/red_de_aire"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtRedDeAireDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/aire_de_moldeo"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtAireDeMoldeoDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/pisador_principal"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtPisadorPrinciaplDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/pisador_inicial"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtPisadorInicialDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/cilindro_fuelle"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtCilindroFuelleDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/red_de_agua"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtRedDeAguaDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/vacio_retencion_guion"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtVacioRetensionDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                        </TableLayout>
+                        <Space
+                            android:layout_width="100dp"
+                            android:layout_height="wrap_content" />
+                        <TableLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/temperatura"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:minWidth="30px"
+                                    android:minHeight="30px"
+                                    xmlns="http://schemas.android.com/apk/res/android"
+                                    android:id="@+id/textView11" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/red_de_agua"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtRedDeAguaDeTemperaturaDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/entrada_moldes"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtEntradaDeMoldeDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/molde_superior_salida"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtMoldeSuperiorSalidaDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/molde_inferior_salida"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtMoldeInferorDeSalidaDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/fondos"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtFondosDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:text="@string/rieles"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtRielesDeOperadorDeLineaDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                        </TableLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+        <TextView
+            android:id="@+id/lblInfo"
+            android:background="@color/colorDeBarraDeOpcionesYEncabezado"
+            android:textColor="@color/colorDeTextoParaError"
+            android:textSize="25sp"
+            android:gravity="center"
+            android:layout_width="fill_parent"
+            android:layout_height="49dp" />
+        <Spinner
+            android:id="@+id/drpTiposDeMateriaPrimaDeOperadorDeLineaDePP2"
+            android:visibility="invisible"
+            android:layout_marginTop="50dp"
+            android:layout_width="350dp"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</RelativeLayout>

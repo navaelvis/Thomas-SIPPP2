@@ -1,0 +1,1099 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:background="#ffffffff">
+    <ImageView
+        android:src="@drawable/logozupla"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:contentDescription="@string/logo_zupla" />
+    <LinearLayout
+        android:orientation="vertical"
+        android:background="@color/colorDeFondo"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content">
+    <!--Encabezad-->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:background="@color/colorDeBarraDeOpcionesYEncabezado"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:textSize="22sp"
+                android:text="@string/inicio" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:textSize="22sp"
+                android:text="@string/separador" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:textSize="22sp"
+                android:text="@string/pp2" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:textSize="22sp"
+                android:text="@string/separador" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:textSize="22sp"
+                android:text="@string/ingeniero_de_operaciones_appmap" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:textSize="22sp"
+                android:text="@string/separador" />
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="wrap_content" />
+            <Button
+                android:id="@+id/btnSalirDeIngenieroDeOperacionesDePP2"
+                android:text="@string/salir"
+                android:textSize="22sp"
+                android:background="@drawable/boton_salir"
+                android:layout_width="70dp"
+                android:layout_height="30dp" />
+        </LinearLayout>
+    <!--Parámetros de fecha-->
+        <LinearLayout
+            android:background="@color/colorDeBarraDeOpcionesYEncabezado"
+            android:orientation="horizontal"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:layout_marginLeft="10dp"
+                android:text="@string/fecha_dos_puntos"
+                android:textSize="22sp"
+                android:textColor="@color/colorDeTextosDelCuerpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+            <EditText
+                android:id="@+id/txtFechaDeIngenieroDeOperacionesDePP2"
+                android:background="@color/colorDeFondoDeCamposEditables"
+                android:textColor="@color/colorDeTextosDelCuerpo"
+                android:textSize="22sp"
+                android:editable="false"
+                android:layout_width="120dp"
+                android:layout_height="65dp" />
+            <TextView
+                android:layout_marginLeft="20dp"
+                android:text="@string/turno_dos_puntos"
+                android:textSize="22sp"
+                android:textColor="@color/colorDeTextosDelCuerpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+            <Spinner
+                android:id="@+id/drpTurnosDeIngenieroDeOperacionesDePP2"
+                android:background="@drawable/drp_cell_shape"
+                android:layout_width="100dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_marginLeft="20dp"
+                android:text="@string/linea_dos_puntos"
+                android:textSize="22sp"
+                android:textColor="@color/colorDeTextosDelCuerpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+            <Spinner
+                android:id="@+id/drpLineasDeIngenieroDeOperacionesDePP2"
+                android:background="@drawable/drp_cell_shape"
+                android:layout_width="100dp"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:layout_marginLeft="20dp"
+                android:text="@string/ingeniero_dos_puntos"
+                android:textSize="22sp"
+                android:textColor="@color/colorDeTextosDelCuerpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        <!--<Spinner
+                android:id="@+id/drpOperadorDeIngenieroDeOperacionesDePP2"
+                android:background="@drawable/drp_cell_shape"
+                android:layout_width="200dp"
+                android:layout_height="wrap_content" />-->
+            <Spinner
+                android:id="@+id/drpIngenieroDeIngenieroDeOperacionesDePP2"
+                android:layout_width="200dp"
+                android:layout_height="wrap_content" />
+            <Button
+                android:id="@+id/btnConsultarIngenieroDeOperacionesDePP2"
+                android:text="@string/consultar"
+                android:background="@drawable/boton_salir"
+                android:layout_marginLeft="20dp"
+                android:layout_width="wrap_content"
+                android:layout_height="65dp"
+                android:textSize="25sp" />
+        </LinearLayout>
+    <!--Cuerpo del módulo-->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="fill_parent"
+            android:layout_height="650dp">
+            <ListView
+                android:id="@+id/lstOpcionesDeIngenieroDeOperacionesDePP2"
+                android:layout_width="200dp"
+                android:layout_height="fill_parent"
+                android:layout_gravity="left"
+                android:background="@color/colorDeBarraDeOpcionesYEncabezado"
+                android:choiceMode="singleChoice"
+                android:divider="#005875"
+                android:dividerHeight="2dp" />
+			
+            <FrameLayout
+                android:id="@+id/fraDesperdiciosDeIngenieroDeOperacionesDePP2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_marginLeft="100dp"
+                    android:layout_marginTop="100dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TextView
+                        android:text="@string/desperdicios"
+                        android:textColor="@color/colorDeTextosDelCuerpo"
+                        android:textSize="20sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal" />
+                    <TextView
+                        android:text="@string/kg_de_materia_prima"
+                        android:textColor="@color/colorDeTextosDelCuerpo"
+                        android:textSize="20sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal" />
+                    <TableLayout
+                            android:id="@+id/tblDesperdiciosKgDeMateriaPrimaDeIngenieroDeOperacionesDePP2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                            <TableRow>
+                                <TextView
+                                    android:text="@string/lamina_para_moler"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="200dp"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtLaminaParaMolerDeIngenieroDeOperacionesDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:text="@string/vasos_para_moler"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtVasosParaMolerDeIngenieroDeOperacionesDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                            <TableRow>
+                                <TextView
+                                    android:text="@string/torta"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                                <EditText
+                                    android:id="@+id/txtTortaDeIngenieroDeOperacionesDePP2"
+                                    android:textSize="20sp"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:inputType="numberDecimal"
+                                    android:background="@drawable/cell_shape"
+                                    android:layout_width="100dp"
+                                    android:layout_height="wrap_content" />
+                            </TableRow>
+                        </TableLayout>
+                  <TextView
+                        android:text="@string/kg_de_empaque"
+                        android:textColor="@color/colorDeTextosDelCuerpo"
+                        android:textSize="20sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal" />
+                  <TableLayout
+                            android:id="@+id/tblDesperdiciosKgDeEmpaqueDeIngenieroDeOperacionesDePP2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                    <TableRow>
+                      <TextView
+                          android:text="@string/bobinas_de_residuo"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:textSize="20sp"
+                          android:layout_width="200dp"
+                          android:layout_height="wrap_content" />
+                      <EditText
+                          android:id="@+id/txtBobinasDeResiduoDeIngenieroDeOperacionesDePP2"
+                          android:textSize="20sp"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:inputType="numberDecimal"
+                          android:background="@drawable/cell_shape"
+                          android:layout_width="100dp"
+                          android:layout_height="wrap_content" />
+                    </TableRow>
+                    <TableRow>
+                      <TextView
+                          android:text="@string/empaques_malos"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:textSize="20sp"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content" />
+                      <EditText
+                          android:id="@+id/txtEmpaquesMalosDeIngenieroDeOperacionesDePP2"
+                          android:textSize="20sp"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:inputType="numberDecimal"
+                          android:background="@drawable/cell_shape"
+                          android:layout_width="100dp"
+                          android:layout_height="wrap_content" />
+                    </TableRow>
+                  </TableLayout>
+                  <TextView
+                        android:text="@string/cartones"
+                        android:textColor="@color/colorDeTextosDelCuerpo"
+                        android:textSize="20sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal" />
+                  <TableLayout
+                            android:id="@+id/tblDesperdiciosCartonesDeIngenieroDeOperacionesDePP2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                    <TableRow>
+                      <TextView
+                          android:text="@string/manejo_interno"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:textSize="20sp"
+                          android:layout_width="200dp"
+                          android:layout_height="wrap_content" />
+                      <EditText
+                          android:id="@+id/txtManejoInternoDeIngenieroDeOperacionesDePP2"
+                          android:textSize="20sp"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:inputType="numberDecimal"
+                          android:background="@drawable/cell_shape"
+                          android:layout_width="100dp"
+                          android:layout_height="wrap_content" />
+                    </TableRow>
+                  </TableLayout>
+                </LinearLayout>
+              <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_marginLeft="500dp"
+                    android:layout_marginTop="100dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                <TextView
+                    android:text="@string/insumos_no_conformes"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:textSize="20sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal" />
+                <TextView
+                    android:text="@string/cartones"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:textSize="20sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal" />
+                <TableLayout
+                        android:id="@+id/tblInsumosNoConformesCartonesDeIngenieroDeOperacionesDePP2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                  <TableRow>
+                    <TextView
+                        android:text="@string/despegados"
+                        android:textColor="@color/colorDeTextosDelCuerpo"
+                        android:textSize="20sp"
+                        android:layout_width="200dp"
+                        android:layout_height="wrap_content" />
+                    <EditText
+                        android:id="@+id/txtCartonesDespegadosDeIngenieroDeOperacionesDePP2"
+                        android:textSize="20sp"
+                        android:textColor="@color/colorDeTextosDelCuerpo"
+                        android:inputType="numberDecimal"
+                        android:background="@drawable/cell_shape"
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content" />
+                  </TableRow>
+                  <TableRow>
+                    <TextView
+                        android:text="@string/decolorados"
+                        android:textColor="@color/colorDeTextosDelCuerpo"
+                        android:textSize="20sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                    <EditText
+                        android:id="@+id/txtCartonesDecoloradosDeIngenieroDeOperacionesDePP2"
+                        android:textSize="20sp"
+                        android:textColor="@color/colorDeTextosDelCuerpo"
+                        android:inputType="numberDecimal"
+                        android:background="@drawable/cell_shape"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                  </TableRow>
+                  <TableRow>
+                    <TextView
+                        android:text="@string/numero_de_lote"
+                        android:textColor="@color/colorDeTextosDelCuerpo"
+                        android:textSize="20sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                    <EditText
+                        android:id="@+id/txtNumeroDeLoteDeCartonesNoConformesDeIngenieroDeOperacionesDePP2"
+                        android:textSize="20sp"
+                        android:textColor="@color/colorDeTextosDelCuerpo"
+                        android:inputType="numberDecimal"
+                        android:background="@drawable/cell_shape"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                  </TableRow>
+                </TableLayout>
+                <TextView
+                    android:text="@string/bobina_de_empaque"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:textSize="20sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal" />
+                  <TableLayout
+                        android:id="@+id/tblInsumosNoConformesBobinaParaEmpaqueDeIngenieroDeOperacionesDePP2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                    <TableRow>
+                      <TextView
+                          android:text="@string/cantidad_de_bobinas"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:textSize="20sp"
+                          android:layout_width="200dp"
+                          android:layout_height="wrap_content" />
+                      <EditText
+                          android:id="@+id/txtCantidadDeBobinasDeIngenieroDeOperacionesDePP2"
+                          android:textSize="20sp"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:inputType="numberDecimal"
+                          android:background="@drawable/cell_shape"
+                          android:layout_width="100dp"
+                          android:layout_height="wrap_content" />
+                    </TableRow>
+                    <TableRow>
+                      <TextView
+                          android:text="@string/peso_kg"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:textSize="20sp"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content" />
+                      <EditText
+                          android:id="@+id/txtPesoKGDeIngenieroDeOperacionesDePP2"
+                          android:textSize="20sp"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:inputType="numberDecimal"
+                          android:background="@drawable/cell_shape"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content" />
+                    </TableRow>
+                    <TableRow>
+                      <TextView
+                          android:text="@string/numero_de_lote"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:textSize="20sp"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content" />
+                      <EditText
+                          android:id="@+id/txtNumeroDeLoteDeBobinasParaEmpaqueDeIngenieroDeOperacionesDePP2"
+                          android:textSize="20sp"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:inputType="numberDecimal"
+                          android:background="@drawable/cell_shape"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content" />
+                    </TableRow>
+                  <TableRow>
+                      <TextView
+                          android:text="@string/otra_bobina_funciono"
+                          android:textColor="@color/colorDeTextosDelCuerpo"
+                          android:textSize="20sp"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content" />
+                      <CheckBox
+                          android:id="@+id/chkOtraBobinaFuncionoDeIngenieroDeOperacionesDePP2"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content" />
+                    </TableRow>
+                  </TableLayout>
+              </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/fraValidarDatosDeIngenieroDeOperacionesDePP2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <Button
+                    android:id="@+id/btnValidarDatosDePP2"
+                    android:text="@string/validar_datos_de_produccion"
+                    android:background="@color/colorDeFondoDeBotonValidarDatosDeProduccion"
+                    android:textColor="@color/colorDeTextosDelCuerpo"
+                    android:layout_width="1080dp"
+                    android:layout_height="70dp"
+                    android:layout_marginTop="590dp"
+                    android:textSize="30sp" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/fraDevolucionesDeBobinasCartonesDeIngenieroDeOperacionesDePP2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableLayout
+                            android:id="@+id/tblDevolucionesDeCartonesDeIngenieroDeOperacionesDePP2"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginTop="30dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                            <TableRow>
+                                <LinearLayout
+                                    android:orientation="horizontal"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content">
+                                    <TextView
+                                        android:text="@string/ubicacion"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="200dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/carton"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="300dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/unidades"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="200dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/numero_de_lote"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="200dp"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                            </TableRow>
+                        </TableLayout>
+                        <Button
+                            android:id="@+id/btnAgregarDevolucionesDeCartonDeIngenieroDeOperacionesDePP2"
+                            android:text="@string/agregar"
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableLayout
+                            android:id="@+id/tblDevolucionesDeBobinasDeIngenieroDeOperacionesDePP2"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginTop="30dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                            <TableRow>
+                                <LinearLayout
+                                    android:orientation="horizontal"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content">
+                                    <TextView
+                                        android:text="@string/ubicacion"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="200dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/bobina"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="300dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/cantidad_kg"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="200dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/numero_de_lote"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="200dp"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                            </TableRow>
+                        </TableLayout>
+                        <Button
+                            android:id="@+id/btnAgregarDevolucionesDeBobinaDeIngenieroDeOperacionesDePP2"
+                            android:text="@string/agregar"
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/fraBobinasCartonesDeIngenieroDeOperacionesDePP2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableLayout
+                            android:id="@+id/tblCartonesDeIngenieroDeOperacionesDePP2"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginTop="30dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                            <TableRow>
+                                <LinearLayout
+                                    android:orientation="horizontal"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content">
+                                    <TextView
+                                        android:text="@string/ubicacion"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="200dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/carton"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="300dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/unidades"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="200dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/numero_de_lote"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="200dp"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                            </TableRow>
+                        </TableLayout>
+                        <Button
+                            android:id="@+id/btnAgregarCartonDeIngenieroDeOperacionesDePP2"
+                            android:text="@string/agregar"
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableLayout
+                            android:id="@+id/tblBobinasDeIngenieroDeOperacionesDePP2"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginTop="30dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                            <TableRow>
+                                <LinearLayout
+                                    android:orientation="horizontal"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content">
+                                    <TextView
+                                        android:text="@string/ubicacion"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="200dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/bobina"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="300dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/cantidad_kg"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="200dp"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text="@string/numero_de_lote"
+                                        android:textColor="@color/colorDeTextosDelCuerpo"
+                                        android:textSize="20sp"
+                                        android:layout_width="200dp"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                            </TableRow>
+                        </TableLayout>
+                        <Button
+                            android:id="@+id/btnAgregarBobinaDeIngenieroDeOperacionesDePP2"
+                            android:text="@string/agregar"
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/fraControlDePesoPromedioDeIngenieroDeOperacionesDePP2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TableLayout
+                        android:id="@+id/tblControlDePesoPrimaDeIngenieroDeOperacionesDePP2"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginTop="30dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <LinearLayout
+                                android:orientation="horizontal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content">
+                                <TextView
+                                    android:text="@string/producto"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_marginLeft="20dp"
+                                    android:layout_width="210dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:text="@string/hora_de_muestra"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="185dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:text="@string/vasos_x_estuche"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="185dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:text="@string/peso_de_estuche_gr"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="185dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:text="@string/peso_de_caja"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="185dp"
+                                    android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </TableRow>
+                    </TableLayout>
+                    <Button
+                        android:id="@+id/btnAgregarControlDePesoDeIngenieroDeOperacionesDePP2"
+                        android:text="@string/agregar"
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/fraControlDeMateriaPrimaDeIngenieroDeOperacionesDePP2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TableLayout
+                        android:id="@+id/tblControlDeMateriaPrimaDeIngenieroDeOperacionesDePP2"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginTop="30dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <LinearLayout
+                                android:orientation="horizontal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content">
+                                <TextView
+                                    android:text="@string/tipo_grado_materia_prima"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="240dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:text="@string/numero_de_estibas"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="150dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:text="@string/cubigbag"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="150dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:text="@string/sacos"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="150dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:text="@string/peso_kg"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="150dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:text="@string/numero_de_lote"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </TableRow>
+                    </TableLayout>
+                    <Button
+                        android:id="@+id/btnAgregarMateriaPrimaDeIngenieroDeOperacionesDePP2"
+                        android:text="@string/agregar"
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/fraAusenciasIngenieroDeOperacionesDePP2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TableLayout
+                        android:id="@+id/tblAusenciasIngenieroDeOperacionesDePP2"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginTop="30dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <LinearLayout
+                                android:orientation="horizontal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content">
+                                <TextView
+                                    android:text="@string/empleado"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="300dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:text="@string/tipo_de_ausencia"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="300dp"
+                                    android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </TableRow>
+                    </TableLayout>
+                    <Button
+                        android:id="@+id/btnAgregarAusenciaDeIngenieroDeOperacionesDePP2"
+                        android:text="@string/agregar"
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/fraProduccionDeIngenieroDeOperacionesDePP2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+                    <TableLayout
+                        android:id="@+id/tblProduccionDeIngenieroDeOperacionesDePP2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <LinearLayout
+                                android:orientation="horizontal"
+                                android:layout_height="wrap_content"
+                                android:layout_width="wrap_content">
+                                <TextView
+                                    android:text="@string/producto"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_width="250dp"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:text="@string/cantidad_de_cajas"
+                                    android:textColor="@color/colorDeTextosDelCuerpo"
+                                    android:textSize="20sp"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_width="250dp"
+                                    android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </TableRow>
+                    </TableLayout>
+                    <Button
+                        android:id="@+id/btnAgregarProduccionDeIngenieroDeOperacionesDePP2"
+                        android:text="@string/agregar"
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content" />
+                    <Space
+                        android:layout_width="100dp"
+                        android:layout_height="20dp" />
+                    <LinearLayout
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:text="@string/cantidad_de_cajas"
+                            android:textSize="30sp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                        <TextView
+                            android:id="@+id/txtProduccionTotalDeIngenieroDeOperacionesDePP2"
+                            android:inputType="numberDecimal"
+                            android:textColor="@color/colorDeTextosDelCuerpo"
+                            android:textSize="40sp"
+                            android:layout_marginLeft="100dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <TableLayout
+                        android:layout_marginTop="30dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+                        <TableRow>
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:textSize="20sp"
+                                android:text="@string/ciclos_de_produccion"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:textSize="20sp"
+                                android:text="@string/tiempo_de_produccion"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:textSize="20sp"
+                                android:text="@string/cantidad_de_vasos"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:textSize="20sp"
+                                android:text="@string/velocidad_ciclos_minutos"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </TableRow>
+                        <TableRow>
+                            <EditText
+                                android:id="@+id/txtCiclosDeProduccionDeIngenieroDeOperacionesDePP2"
+                                android:textSize="20sp"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:inputType="numberDecimal"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtTiempoDeProduccionDeIngenieroDeOperacionesDePP2"
+                                android:textSize="20sp"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:inputType="numberDecimal"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtCantidadDeVasosDeIngenieroDeOperacionesDePP2"
+                                android:textSize="20sp"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:inputType="numberDecimal"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/txtVelocidadCiclosMinutosDeIngenieroDeOperacionesDePP2"
+                                android:textSize="20sp"
+                                android:textColor="@color/colorDeTextosDelCuerpo"
+                                android:inputType="numberDecimal"
+                                android:background="@drawable/cell_shape"
+                                android:layout_width="100dp"
+                                android:layout_height="wrap_content" />
+                        </TableRow>
+                    </TableLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+			<!--<ScrollView
+				android:layout_width="100dp"
+				android:layout_height="100dp">
+				<RelativeLayout android:id="@+id/relInventarioDeBobinasCartones"
+					android:background="#77f0f8ff"
+					android:layout_width="200dp"
+					android:layout_height="200dp">
+					<RelativeLayout android:id="@+id/relInventarioDeBobinasCartones1"
+						android:background="#ffa50000"
+						android:layout_marginTop="20dp"
+						android:layout_marginLeft="20dp"
+						android:layout_width="20dp"
+						android:layout_height="20dp">
+					</RelativeLayout>
+					<RelativeLayout android:id="@+id/relInventarioDeBobinasCartones2"
+						android:background="#ffa5a500"
+						android:layout_marginTop="30dp"
+						android:layout_marginLeft="20dp"
+						android:layout_width="20dp"
+						android:layout_height="20dp">
+					</RelativeLayout>
+				</RelativeLayout>
+			</ScrollView>
+			<FrameLayout android:id="@+id/fraInventarioDeBobinasCartones"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+              <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+                <FrameLayout
+                  android:id="@+id/fraIzquierda"
+				  android:background="#ffa50000"
+                  android:layout_width="100dp"
+                  android:layout_height="100dp">
+                  
+                </FrameLayout>
+                <FrameLayout
+                  android:background="#ff000000"
+                  android:layout_width="100dp"
+                  android:layout_height="100dp">
+
+                </FrameLayout>
+                <FrameLayout
+                  android:id="@+id/fraDerecha"
+                  android:background="#ffa50000"
+				  android:layout_width="100dp"
+                  android:layout_height="100dp">
+
+                </FrameLayout>
+              </LinearLayout>
+            </FrameLayout>-->
+        </LinearLayout>
+        <TextView
+            android:id="@+id/lblInfo"
+            android:background="@color/colorDeBarraDeOpcionesYEncabezado"
+            android:textColor="@color/colorDeTextoParaError"
+            android:textSize="25sp"
+            android:gravity="center"
+            android:layout_width="fill_parent"
+            android:layout_height="49dp" />
+    </LinearLayout>
+    <Spinner
+        android:id="@+id/drpTiposDeMateriaPrimaDeIngenieroDeOperacionesDePP2"
+        android:visibility="gone"
+        android:layout_marginTop="50dp"
+        android:layout_width="350dp"
+        android:layout_height="wrap_content" />
+    <Spinner
+        android:id="@+id/drpProductosDeIngenieroDeOperacionesDePP2"
+        android:visibility="gone"
+        android:layout_marginTop="50dp"
+        android:layout_width="350dp"
+        android:layout_height="wrap_content" />
+    <Spinner
+        android:id="@+id/drpEmpleadosDeIngenieroDeOperacionesDePP2"
+        android:visibility="gone"
+        android:layout_marginTop="50dp"
+        android:layout_width="350dp"
+        android:layout_height="wrap_content" />
+    <Spinner
+        android:id="@+id/drpTiposDeAusenciaDeIngenieroDeOperacionesDePP2"
+        android:visibility="gone"
+        android:layout_marginTop="50dp"
+        android:layout_width="350dp"
+        android:layout_height="wrap_content" />
+    <Spinner
+        android:id="@+id/drpTiposDeCartonDeIngenieroDeOperacionesDePP2"
+        android:visibility="gone"
+        android:layout_marginTop="50dp"
+        android:layout_width="350dp"
+        android:layout_height="wrap_content" />
+    <Spinner
+        android:id="@+id/drpTiposDeBobinaDeIngenieroDeOperacionesDePP2"
+        android:visibility="gone"
+        android:layout_marginTop="50dp"
+        android:layout_width="350dp"
+        android:layout_height="wrap_content" />
+    <Spinner
+        android:id="@+id/drpUbicacionesDeIngenieroDeOperacionesDePP2"
+        android:visibility="gone"
+        android:layout_marginTop="50dp"
+        android:layout_width="350dp"
+        android:layout_height="wrap_content" />
+    <Spinner
+        android:id="@+id/drpGruposDeCausasDeParadaDeIngenieroDeOperacionesDePP2"
+        android:visibility="gone"
+        android:layout_marginTop="50dp"
+        android:layout_width="350dp"
+        android:layout_height="wrap_content" />
+    <Spinner
+        android:id="@+id/drpTipoDeMateriaPrimaDeIngenieroDeOperacionesDePP2"
+        android:visibility="gone"
+        android:layout_marginTop="50dp"
+        android:layout_width="350dp"
+        android:layout_height="wrap_content" />
+</RelativeLayout>
