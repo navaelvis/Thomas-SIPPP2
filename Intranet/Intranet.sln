@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.28803.352
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "Intranet", "http://localhost/Intranet", "{73FD2835-A0A1-4354-BDF4-4AECFB97981E}"
 	ProjectSection(WebsiteProperties) = preProject
@@ -58,6 +58,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DatosNETCore", "DatosNETCore\DatosNETCore.csproj", "{51920864-3E07-45BF-9105-F8164EACB303}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Servicios", "Servicios\Servicios.csproj", "{52F3BFA0-2617-48C3-B515-123FC1F2B4DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IntranetBlazor", "IntranetBlazor\IntranetBlazor.csproj", "{C66944A1-554F-4B3A-A0FD-34EFD2949DB6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -129,61 +131,15 @@ Global
 		{52F3BFA0-2617-48C3-B515-123FC1F2B4DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{52F3BFA0-2617-48C3-B515-123FC1F2B4DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{52F3BFA0-2617-48C3-B515-123FC1F2B4DC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C66944A1-554F-4B3A-A0FD-34EFD2949DB6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C66944A1-554F-4B3A-A0FD-34EFD2949DB6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C66944A1-554F-4B3A-A0FD-34EFD2949DB6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C66944A1-554F-4B3A-A0FD-34EFD2949DB6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {B0F481A6-10B4-4886-9B05-5BD4054AA561}
-	EndGlobalSection
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 15
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = https://navaelvis.visualstudio.com/
-		SccLocalPath0 = .
-		SccProjectUniqueName1 = Aplicacion\\Aplicacion.csproj
-		SccProjectName1 = Aplicacion
-		SccLocalPath1 = Aplicacion
-		SccProjectUniqueName2 = Datos\\Datos.csproj
-		SccProjectName2 = Datos
-		SccLocalPath2 = Datos
-		SccProjectUniqueName3 = Dominio\\Dominio.csproj
-		SccProjectName3 = Dominio
-		SccLocalPath3 = Dominio
-		SccProjectUniqueName4 = Transversal\\Transversal.csproj
-		SccProjectName4 = Transversal
-		SccLocalPath4 = Transversal
-		SccProjectUniqueName5 = UnitTest\\UnitTest.csproj
-		SccProjectName5 = UnitTest
-		SccLocalPath5 = UnitTest
-		SccProjectUniqueName6 = Modelo\\Modelo.csproj
-		SccProjectName6 = Modelo
-		SccLocalPath6 = Modelo
-		SccProjectUniqueName7 = IntranetMVC\\IntranetMVC.csproj
-		SccProjectName7 = IntranetMVC
-		SccLocalPath7 = IntranetMVC
-		SccProjectUniqueName8 = ServiciosWebAPI\\ServiciosWebAPI.csproj
-		SccProjectName8 = ServiciosWebAPI
-		SccLocalPath8 = ServiciosWebAPI
-		SccProjectUniqueName9 = AplicacionTest\\AplicacionTest.csproj
-		SccProjectName9 = AplicacionTest
-		SccLocalPath9 = AplicacionTest
-		SccProjectUniqueName10 = MVCDemo\\MVCDemo.csproj
-		SccProjectName10 = MVCDemo
-		SccLocalPath10 = MVCDemo
-		SccProjectUniqueName11 = DatosTest\\DatosTest.csproj
-		SccProjectName11 = DatosTest
-		SccLocalPath11 = DatosTest
-		SccProjectUniqueName12 = DatosNETCore\\DatosNETCore.csproj
-		SccProjectName12 = DatosNETCore
-		SccLocalPath12 = DatosNETCore
-		SccProjectUniqueName13 = Servicios\\Servicios.csproj
-		SccProjectName13 = Servicios
-		SccLocalPath13 = Servicios
-		SccWebProject14 = true
-		SccProjectUniqueName14 = http://localhost/Intranet
-		SccProjectName14 = Intranet
-		SccLocalPath14 = Intranet
-		SccProjectEnlistmentChoice14 = 2
 	EndGlobalSection
 EndGlobal
