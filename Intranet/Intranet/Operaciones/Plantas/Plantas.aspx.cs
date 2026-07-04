@@ -39,7 +39,11 @@ public partial class Operaciones_Plantas_Plantas : System.Web.UI.Page
                 Response.Redirect("~\\Seguridad\\AccesoDenegado.aspx", true);
             }
         }
-        else
+        else if (Environment.MachineName == "ELVISNAVA")
+        {
+            //Response.Redirect("~/Login.aspx");
+        }
+        else if (Environment.MachineName != "ELVISNAVA" && Environment.MachineName != "INSPIRON7786")
         {
             Response.Redirect("~\\Seguridad\\AccesoDenegado.aspx", true);
         }

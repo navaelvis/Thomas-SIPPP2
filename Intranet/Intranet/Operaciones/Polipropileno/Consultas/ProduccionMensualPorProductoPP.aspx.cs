@@ -111,9 +111,12 @@ public partial class Operaciones_Poliestireno_Consultas_ProduccionMensualPorProd
             List<proMaquina> _maquinasEnPlanta = MetodosMaquina.ObtenerTodos(conZupla).Where(maq => maq.IdPlanta == 4).ToList();
             List<proMaquinaProducto> _maquinasProducto = MetodosMaquinaProducto.BuscarPorIdsMaquina(_maquinasEnPlanta.Select(maq => maq.Id).ToList(), conZupla);
             var _productosEnCategoria = _productos.Where(pro => pro.IdCategoria == _categoria.Id && _maquinasProducto.Any(maq => maq.IdProducto == pro.Id)).ToList();
-	    var productosConProduccionEnCategoria = _produccion.Where(p => p.IdProducto.HasValue && p.CajasBulto > 0).Select(p => p.IdProducto.Value).Distinct().Count(p => _productosEnCategoria.Any(p1 => p1.Id == p));
+            var productosConProgramaEnCategoria = _programaProduccion.Select(prg => prg.IdProducto)
+                                                                     .Distinct()
+                                                                     .Count(prg => _productosEnCategoria.Select(p => p.Id).Contains(prg));
+	        var productosConProduccionEnCategoria = _produccion.Where(p => p.IdProducto.HasValue && p.CajasBulto > 0).Select(p => p.IdProducto.Value).Distinct().Count(p => _productosEnCategoria.Any(p1 => p1.Id == p));
 
-            TableCell tcCategoria = new TableCell { Text = _categoria.CodigoCategoria, VerticalAlign = VerticalAlign.Middle, HorizontalAlign = HorizontalAlign.Center, RowSpan = productosConProduccionEnCategoria, BorderWidth = new Unit(1), BorderColor = Color.Black };
+            TableCell tcCategoria = new TableCell { Text = _categoria.CodigoCategoria, VerticalAlign = VerticalAlign.Middle, HorizontalAlign = HorizontalAlign.Center, RowSpan = productosConProgramaEnCategoria, BorderWidth = new Unit(1), BorderColor = Color.Black };
 
             bool categoriaAgregada = false;
 

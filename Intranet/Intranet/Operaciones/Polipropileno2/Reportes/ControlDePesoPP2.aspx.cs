@@ -245,7 +245,9 @@ public partial class Operaciones_Polipropileno2_Reportes_ControlDePesoPP2 : Syst
                                           .FirstOrDefault();
             }
             var _diferenciaPorcentual = _especificaciones.Where(esp => esp.IdProducto.ToString() == tblMateriaPrima.Rows[i].Cells[0].ToolTip &&
-                                                        new DateTime(int.Parse(txtAno.Text), drpMes.SelectedIndex + 1, DateTime.DaysInMonth(int.Parse(txtAno.Text), drpMes.SelectedIndex + 1)) >= esp.FechaVigencia)
+                                                                       new DateTime(int.Parse(txtAno.Text),
+                                                                                    drpMes.SelectedIndex + 1,
+                                                                                    DateTime.DaysInMonth(int.Parse(txtAno.Text), drpMes.SelectedIndex + 1)) >= esp.FechaVigencia)
                                           .OrderByDescending(esp => esp.FechaVigencia)
                                           .FirstOrDefault();
             //if (tblMateriaPrima.Rows[i].Cells[0].ToolTip == "72")
@@ -257,11 +259,11 @@ public partial class Operaciones_Polipropileno2_Reportes_ControlDePesoPP2 : Syst
             //    decimal _limiteSuperior = Math.Round((decimal)_especificacionProducto.KgCaja.Value * (100 + _especificacionProducto.DiferenciaPorcentual) / 100, 2);
             //}
             tblMateriaPrima.Rows[i].Cells[5].Text = _totalFecha > 0 && _cajasFabricadas > 0 ?
-                string.Format("{0:n2}", _totalFecha / _cajasFabricadas) : "";
-            tblMateriaPrima.Rows[i].Cells[5].ForeColor = _cajasFabricadas > 0 &&
-                                //((decimal)(_totalFecha / _cajasFabricadas) < Math.Round((decimal)_especificacionProducto.KgCaja.Value * (100 - _especificacionProducto.DiferenciaPorcentual) / 100, 2, MidpointRounding.ToEven) ||
-                                //(decimal)(_totalFecha / _cajasFabricadas) > Math.Round((decimal)_especificacionProducto.KgCaja.Value * (100 + _especificacionProducto.DiferenciaPorcentual) / 100, 2)) ? Color.Red : Color.Black;
-                                ((decimal)(_totalFecha / _cajasFabricadas) < (decimal)_especificacionProducto.KgCaja.Value * (100 - _especificacionProducto.DiferenciaPorcentual) / 100 ||
+                                                    string.Format("{0:n2}", _totalFecha / _cajasFabricadas) :
+                                                    "";
+            tblMateriaPrima.Rows[i].Cells[5].ForeColor =
+                _cajasFabricadas > 0 &&
+                ((decimal)(_totalFecha / _cajasFabricadas) < (decimal)_especificacionProducto.KgCaja.Value * (100 - _especificacionProducto.DiferenciaPorcentual) / 100 ||
                                 (decimal)(_totalFecha / _cajasFabricadas) > (decimal)_especificacionProducto.KgCaja.Value * (100 + _especificacionProducto.DiferenciaPorcentual) / 100) ? Color.Red : Color.Black;
 
             tblMateriaPrima.Rows[i].Cells[5].ToolTip = string.Format("{0:n2}", (decimal)_especificacionProducto.KgCaja.Value * (100 - _especificacionProducto.DiferenciaPorcentual) / 100) + " - " +

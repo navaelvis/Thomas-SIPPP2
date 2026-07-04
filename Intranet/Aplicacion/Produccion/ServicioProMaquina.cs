@@ -21,10 +21,12 @@ namespace Aplicacion.Produccion
             proProducto _producto = MetodosProducto.Buscar(pIdProducto, conZupla);
             proProductoEspecificacion _especificacion = MetodosProductoEspecificacion.BuscarPorIdProducto(pIdProducto, conZupla)
                                                                                      .OrderBy(esp => esp.FechaVigencia).Last();
+            var molde = MetodosMolde.BuscarPorProducto(pIdProducto, conZupla);
+            var turno = MetodosTurno.Buscar(1, conZupla);
 
-            return MetodosMolde.BuscarPorProducto(pIdProducto, conZupla).Cavidades.Value *
+            return molde.Cavidades.Value *
                    pVelocidadTrabajo *
-                   (MetodosTurno.Buscar(1, conZupla).Horas.Value * 60 * pTolerancia) /
+                   (turno.Horas.Value * 60 * pTolerancia) /
                    (_especificacion.ProductoEstuche.Value * _especificacion.EstucheCaja.Value);
         }
 
