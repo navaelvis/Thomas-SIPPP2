@@ -1,1 +1,0 @@
-﻿<%@ ServiceHost Language="C#" Debug="true" Service="Servicios.Operaciones.Polipropileno2.Empacado" CodeBehind="Empacado.svc.cs" %>
